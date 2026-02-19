@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.625rem;
+        --background: 0.98 0.01 150;
+        --foreground: 0.145 0 0;
+        --card: 1 0 0;
+        --card-foreground: 0.145 0 0;
+        --popover: 1 0 0;
+        --popover-foreground: 0.145 0 0;
+        --primary: 0.55 0.15 160;
+        --primary-foreground: 0.985 0 0;
+        --secondary: 0.50 0.12 200;
+        --secondary-foreground: 0.985 0 0;
+        --muted: 0.95 0.01 150;
+        --muted-foreground: 0.50 0.01 150;
+        --accent: 0.92 0.02 150;
+        --accent-foreground: 0.205 0 0;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        --border: 0.90 0.01 150;
+        --input: 0.90 0.01 150;
+        --ring: 0.55 0.15 160;
+        --chart-1: 0.55 0.15 160;
+        --chart-2: 0.50 0.12 200;
+        --chart-3: 0.60 0.18 140;
+        --chart-4: 0.65 0.20 180;
+        --chart-5: 0.45 0.10 220;
+    }
+
+    .dark {
+        --background: 0.145 0 0;
+        --foreground: 0.985 0 0;
+        --card: 0.205 0 0;
+        --card-foreground: 0.985 0 0;
+        --popover: 0.269 0 0;
+        --popover-foreground: 0.985 0 0;
+        --primary: 0.65 0.18 160;
+        --primary-foreground: 0.145 0 0;
+        --secondary: 0.60 0.15 200;
+        --secondary-foreground: 0.985 0 0;
+        --muted: 0.269 0 0;
+        --muted-foreground: 0.708 0 0;
+        --accent: 0.371 0 0;
+        --accent-foreground: 0.985 0 0;
+        --destructive: 0.704 0.191 22.216;
+        --destructive-foreground: 0.985 0 0;
+        --border: 1 0 0 / 10%;
+        --input: 1 0 0 / 15%;
+        --ring: 0.65 0.18 160;
+        --chart-1: 0.65 0.18 160;
+        --chart-2: 0.60 0.15 200;
+        --chart-3: 0.70 0.20 140;
+        --chart-4: 0.75 0.22 180;
+        --chart-5: 0.55 0.12 220;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    .accessibility-mode {
+        font-size: 120%;
+    }
+
+    .accessibility-mode h1 {
+        font-size: 2.5rem;
+    }
+
+    .accessibility-mode h2 {
+        font-size: 2rem;
+    }
+
+    .accessibility-mode h3 {
+        font-size: 1.75rem;
+    }
+
+    .accessibility-mode p,
+    .accessibility-mode span,
+    .accessibility-mode button {
+        font-size: 1.25rem;
+    }
+}

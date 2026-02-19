@@ -1,0 +1,9 @@
+{
+  "frontend/src/pages/Helplines.tsx": "Helplines page displaying emergency contact numbers for food safety, consumer protection, ambulance, and emergency services with direct call functionality.",
+  "frontend/src/data/helplineNumbers.ts": "Data file containing accurate Indian helpline numbers for food safety complaints, consumer protection, ambulance, and emergency services.",
+  "frontend/src/data/quizQuestions.ts": "Quiz questions data file with 10 multiple-choice questions about food safety, FSSAI, and nutrition with correct answers.",
+  "frontend/src/components/ImageUploadCapture.tsx": "Reusable component for capturing images via device camera or uploading from gallery with preview functionality and proper camera hook integration.",
+  "frontend/src/i18n/translations.ts": "Translation system supporting all 22 official Indian languages with complete English and Hindi translations, and English fallback for other languages with localized app names.",
+  "frontend/src/index.css": "Global styles with OKLCH color system implementing green and blue safety theme for light and dark modes, plus accessibility mode font size increases.",
+  "frontend/tailwind.config.js": "Tailwind configuration with green/blue primary colors, custom fonts (Inter, Poppins), and extended design tokens for the food safety theme."
+}

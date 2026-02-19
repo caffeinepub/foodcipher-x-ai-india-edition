@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "AI-powered mobile app 'FoodCipher X AI – India Edition' for food safety verification with multilingual support (22 Indian languages), multiple specialized scanners (adulteration, ingredients, FSSAI license, junk food risk, organic verification, packaging safety), personalized health mode, AI health risk scoring, integrated helplines, regional safety heat map, and educational content",
+  "architectural_notes": [
+    "Mobile app combining AI vision, OCR technology, machine learning, multilingual voice support, certification verification, and public health intelligence",
+    "Multiple specialized scanner system for different food safety verifications",
+    "Integration with FSSAI (Food Safety and Standards Authority of India) license verification system",
+    "Crowd-sourced regional data collection and heat map visualization",
+    "Personalized health profiling and risk assessment engine"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- App logo with green and blue color scheme, combining food and safety imagery such as a shield with wheat or leaf (logo.dim_256x256.png)\n- Adulteration scanner icon with droplet or microscope symbol in green (scanner-adulteration.dim_128x128.png)\n- Ingredient scanner icon with list or magnifying glass symbol in blue (scanner-ingredient.dim_128x128.png)\n- FSSAI license scanner icon with certificate or badge symbol in green (scanner-license.dim_128x128.png)\n- Junk food scanner icon with snack or warning symbol in orange (scanner-junkfood.dim_128x128.png)\n- Organic scanner icon with leaf or plant symbol in bright green (scanner-organic.dim_128x128.png)\n- Packaging scanner icon with box or seal symbol in blue (scanner-packaging.dim_128x128.png)\n- Hero banner image showing diverse Indian people using the app with food items, clean modern style (hero-banner.dim_1200x600.png)\n- Educational illustration showing food safety concept with colorful graphics suitable for all ages (education-visual.dim_800x600.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-language-selection-system-supporting-all-22-official-indian-languages-hindi-english-urdu-bengali-tamil-telugu-marathi-gujarati-punjabi-kannada-malayalam-odia-assamese-sanskrit-konkani-manipuri-nepali-bodo-santhali-maithili-dogri-kashmiri-with-manual-selection-dropdown-and-persistence-across-sessions",
+      "title": "Implement language selection system supporting all 22 official Indian languages (Hindi, English, Urdu, Bengali, Tamil, Telugu, Marathi, Gujarati, Punjabi, Kannada, Malayalam, Odia, Assamese, Sanskrit, Konkani, Manipuri, Nepali, Bodo, Santhali, Maithili, Dogri, Kashmiri) with manual selection dropdown and persistence across sessions",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-adulteration-scanner-feature-with-image-upload-capability-that-displays-contamination-percentage-0-100-risk-level-classification-safe-moderate-dangerous-and-color-coded-indicator-green-for-safe-yellow-for-moderate-red-for-dangerous",
+      "title": "Create Adulteration Scanner feature with image upload capability that displays contamination percentage (0-100%), risk level classification (Safe/Moderate/Dangerous), and color-coded indicator (green for safe, yellow for moderate, red for dangerous)",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-ingredient-e-code-scanner-that-accepts-ingredient-label-images-extracts-text-via-ocr-decodes-e-number-chemical-codes-highlights-the-most-harmful-ingredient-with-visual-emphasis-and-displays-categorized-short-term-and-long-term-health-risks",
+      "title": "Build Ingredient & E-Code Scanner that accepts ingredient label images, extracts text via OCR, decodes E-number chemical codes, highlights the most harmful ingredient with visual emphasis, and displays categorized short-term and long-term health risks",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-fssai-license-certificate-scanner-that-reads-fssai-license-numbers-from-images-validates-license-authenticity-checks-expiration-status-detects-duplicate-licenses-supports-qr-code-scanning-and-displays-clear-verification-results-valid-expired-fake-duplicate",
+      "title": "Implement FSSAI License & Certificate Scanner that reads FSSAI license numbers from images, validates license authenticity, checks expiration status, detects duplicate licenses, supports QR code scanning, and displays clear verification results (Valid/Expired/Fake/Duplicate)",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-junk-food-risk-scanner-specialized-for-chips-soft-drinks-and-processed-foods-that-detects-excess-sugar-excess-salt-and-trans-fats-content-displays-individual-measurements-and-provides-binary-safe-for-daily-use-yes-no-recommendation",
+      "title": "Create Junk Food Risk Scanner specialized for chips, soft drinks, and processed foods that detects excess sugar, excess salt, and trans fats content, displays individual measurements, and provides binary 'Safe for Daily Use: YES/NO' recommendation",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-organic-verification-scanner-that-identifies-certified-organic-labels-from-images-compares-organic-vs-processed-food-health-scores-on-a-numeric-scale-and-displays-benefits-of-organic-consumption-in-bullet-point-format",
+      "title": "Build Organic Verification Scanner that identifies certified organic labels from images, compares organic vs processed food health scores on a numeric scale, and displays benefits of organic consumption in bullet-point format",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-packaging-safety-scanner-that-analyzes-package-images-to-detect-physical-damage-extracts-and-validates-expiry-dates-with-warning-for-expired-products-identifies-tampered-or-broken-seals-and-provides-overall-packaging-safety-assessment",
+      "title": "Implement Packaging & Safety Scanner that analyzes package images to detect physical damage, extracts and validates expiry dates with warning for expired products, identifies tampered or broken seals, and provides overall packaging safety assessment",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-personalized-health-mode-with-user-profile-form-collecting-age-weight-and-optional-health-conditions-diabetes-blood-pressure-heart-disease-allergies-and-use-this-data-to-customize-warnings-and-recommendations-across-all-scanner-results",
+      "title": "Create Personalized Health Mode with user profile form collecting age, weight, and optional health conditions (diabetes, blood pressure, heart disease, allergies), and use this data to customize warnings and recommendations across all scanner results",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-ai-health-risk-score-system-that-calculates-a-0-100-safety-score-for-scanned-products-predicts-long-term-disease-risks-associated-with-regular-consumption-and-displays-daily-consumption-warnings-with-frequency-recommendations",
+      "title": "Build AI Health Risk Score system that calculates a 0-100 safety score for scanned products, predicts long-term disease risks associated with regular consumption, and displays daily consumption warnings with frequency recommendations",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-integrated-helpline-system-with-dedicated-sections-for-food-safety-complaint-helpline-consumer-helpline-ambulance-and-emergency-numbers-each-displaying-the-relevant-contact-number-with-a-call-now-button-that-initiates-direct-phone-calls",
+      "title": "Implement Integrated Helpline System with dedicated sections for food safety complaint helpline, consumer helpline, ambulance, and emergency numbers, each displaying the relevant contact number with a 'Call Now' button that initiates direct phone calls",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-regional-safety-heat-map-feature-that-displays-the-most-adulterated-products-in-the-user-s-geographic-area-using-visual-heat-map-representation-and-implement-crowd-sourced-reporting-system-allowing-users-to-submit-product-safety-reports-that-contribute-to-the-heat-map-data",
+      "title": "Create Regional Safety Heat Map feature that displays the most adulterated products in the user's geographic area using visual heat map representation, and implement crowd-sourced reporting system allowing users to submit product safety reports that contribute to the heat map data",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-awareness-education-mode-with-three-components-daily-rotating-food-safety-tips-interactive-mini-quiz-for-students-with-multiple-choice-questions-and-scoring-and-did-you-know-section-displaying-interesting-food-safety-facts",
+      "title": "Build Awareness & Education Mode with three components: daily rotating food safety tips, interactive mini quiz for students with multiple choice questions and scoring, and 'Did You Know?' section displaying interesting food safety facts",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-homepage-with-clean-modern-interface-using-green-and-blue-color-scheme-as-primary-colors-featuring-a-large-central-scan-button-prominently-placed-separate-scanner-type-icons-displayed-in-a-grid-layout-adulteration-ingredient-license-junk-food-organic-packaging-accessibility-mode-for-elderly-users-with-larger-text-and-simplified-navigation-and-dark-mode-toggle-option",
+      "title": "Design homepage with clean modern interface using green and blue color scheme as primary colors, featuring a large central scan button prominently placed, separate scanner type icons displayed in a grid layout (Adulteration, Ingredient, License, Junk Food, Organic, Packaging), accessibility mode for elderly users with larger text and simplified navigation, and dark mode toggle option",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-camera-capture-functionality-for-all-scanner-types-allowing-users-to-either-upload-existing-images-from-device-gallery-or-capture-new-photos-using-device-camera-with-appropriate-permissions-handling-and-image-quality-optimization",
+      "title": "Implement camera capture functionality for all scanner types, allowing users to either upload existing images from device gallery or capture new photos using device camera, with appropriate permissions handling and image quality optimization",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Support all 22 official Indian languages with auto-detection, manual selection, text+voice output, and simple explanation mode",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Adulteration Scanner: detect micro-level adulterants, show contamination percentage, risk color indicator",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Ingredient & E-Code Scanner: OCR ingredient lists, decode chemical codes, highlight harmful ingredients, show health risks",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "License & Certificate Scanner: scan FSSAI license numbers, detect fake/expired/duplicate licenses, QR authentication",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Junk Food Risk Scanner: detect excess sugar/salt/trans fats in processed foods, show daily use safety",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Organic Verification Scanner: detect certified organic labels, compare organic vs processed health scores",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Packaging & Safety Scanner: detect damaged packaging, check expiry dates, identify tampered seals",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Personalized Health Mode: user profile (age, weight, health conditions) with personalized warnings",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "AI Health Risk Score: 0-100 safety score, long-term disease risk prediction, daily consumption warnings",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Integrated Helpline System: food safety complaint, consumer helpline, ambulance, emergency numbers with direct calling",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Regional Safety Heat Map: show most adulterated products by area, crowd-sourced reporting system",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Awareness & Education Mode: daily food safety tips, mini quiz for students, 'Did You Know?' section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "UI Design: clean modern interface, green+blue theme, central scan button, separate scanner icons, accessibility mode, dark mode",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "FoodCipher X AI – India Edition",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

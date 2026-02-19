@@ -1,0 +1,400 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "FoodCipher X AI – India Edition Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement language selection system supporting all 22 official Indian languages with persistence",
+      "acceptanceCriteria": [
+        "Language selector displays all 22 languages",
+        "Selected language persists across app sessions",
+        "All UI text updates immediately when language changes"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/contexts/LanguageContext.tsx",
+          "operation": "create",
+          "description": "Create language context providing current language state, setLanguage function, and translation helper. Store selected language in localStorage for persistence. Support all 22 official Indian languages: Hindi, English, Urdu, Bengali, Tamil, Telugu, Marathi, Gujarati, Punjabi, Kannada, Malayalam, Odia, Assamese, Sanskrit, Konkani, Manipuri, Nepali, Bodo, Santhali, Maithili, Dogri, Kashmiri."
+        },
+        {
+          "path": "frontend/src/i18n/translations.ts",
+          "operation": "create",
+          "description": "Create translation dictionary object with all UI strings for each of the 22 supported languages. Include keys for scanner names, buttons, labels, error messages, and all UI text needed across the application."
+        },
+        {
+          "path": "frontend/src/components/LanguageSelector.tsx",
+          "operation": "create",
+          "description": "Create language selector dropdown component displaying all 22 languages with their native names. Use language context to get/set current language. Show current language in the dropdown trigger."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the app with LanguageContext provider to make language selection available throughout the application."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create Adulteration Scanner feature with image upload showing contamination percentage and risk level",
+      "acceptanceCriteria": [
+        "User can upload or capture food image",
+        "System displays contamination percentage as numeric value",
+        "Risk level shown with appropriate color coding",
+        "Results display in selected language"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdulterationScanner.tsx",
+          "operation": "create",
+          "description": "Create adulteration scanner page with image upload/camera capture using the camera component. Display results including contamination percentage (0-100%), risk level (Safe/Moderate/Dangerous), and color-coded indicator (green for safe, yellow for moderate, red for dangerous). Use uploadProductAssessment backend method to store scans. Reference generated icon at frontend/public/assets/generated/scanner-adulteration.dim_128x128.png. Verify the camera component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ImageUploadCapture.tsx",
+          "operation": "create",
+          "description": "Create reusable component for image upload and camera capture functionality. Use the camera component to enable photo capture with device camera. Support gallery image selection. Handle camera permissions gracefully. Display camera preview with stable aspect ratio and proper dimensions. Include capture button on preview. Optimize images before upload. Use blob-storage ExternalBlob for file handling. Verify the camera component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/RiskLevelIndicator.tsx",
+          "operation": "create",
+          "description": "Create reusable risk level display component showing color-coded indicator and risk text. Green for Safe, yellow for Moderate, red for Dangerous. Use language context for translated risk level text."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build Ingredient & E-Code Scanner with OCR text extraction and health risk display",
+      "acceptanceCriteria": [
+        "OCR successfully extracts ingredient text from images",
+        "E-codes are decoded and displayed with full chemical names",
+        "Most harmful ingredient is visually highlighted",
+        "Health risks separated into short-term and long-term categories"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/IngredientScanner.tsx",
+          "operation": "create",
+          "description": "Create ingredient scanner page with image capture using camera component. Implement OCR text extraction from ingredient labels. Decode E-number chemical codes. Highlight most harmful ingredient with visual emphasis. Display categorized health risks (short-term and long-term) using getIngredientAnalysis backend method. Reference generated icon at frontend/public/assets/generated/scanner-ingredient.dim_128x128.png. Verify the camera component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/IngredientList.tsx",
+          "operation": "create",
+          "description": "Create component to display extracted ingredients with E-code decoding. Visually highlight the most harmful ingredient using distinct background color or border. Show chemical names for E-codes. Use language context for translations."
+        },
+        {
+          "path": "frontend/src/components/HealthRiskDisplay.tsx",
+          "operation": "create",
+          "description": "Create component to display health risks in separate sections for short-term and long-term categories. Use card layout with clear visual separation. Support translation via language context."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement FSSAI License & Certificate Scanner with validation and QR code support",
+      "acceptanceCriteria": [
+        "System extracts FSSAI license number from image or QR code",
+        "License validation returns one of: Valid, Expired, Fake, or Duplicate",
+        "Verification results displayed clearly with status indicator",
+        "QR code scanning functions reliably"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LicenseScanner.tsx",
+          "operation": "create",
+          "description": "Create FSSAI license scanner page with dual input modes: image capture using camera component for license photos, and QR code scanning using the qr-code component. Extract license number from images via OCR. For QR codes, parse scanned data to extract license number. Call getFSSAILicense backend method to validate. Display verification result (Valid/Expired/Fake/Duplicate) with clear status indicator. Reference generated icon at frontend/public/assets/generated/scanner-license.dim_128x128.png. Verify both camera and qr-code component usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/QRScanner.tsx",
+          "operation": "create",
+          "description": "Create QR code scanner component using the qr-code component. Display video preview with stable dimensions and aspect ratio. Show start/stop scanning controls. Display scanned QR results. Handle permissions and errors gracefully. Display qr-code component error messages in the app. Verify the qr-code component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/LicenseValidationResult.tsx",
+          "operation": "create",
+          "description": "Create component to display FSSAI license validation results. Show status (Valid/Expired/Fake/Duplicate) with color-coded indicator. Display license number and expiration date if available. Use language context for translations."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create Junk Food Risk Scanner for chips, soft drinks, and processed foods",
+      "acceptanceCriteria": [
+        "Scanner identifies product category (chips/soft drinks/processed food)",
+        "Displays sugar, salt, and trans fat measurements",
+        "Provides clear YES/NO daily use recommendation",
+        "Highlights which metrics exceed safe thresholds"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/JunkFoodScanner.tsx",
+          "operation": "create",
+          "description": "Create junk food risk scanner page specialized for chips, soft drinks, and processed foods. Use camera component for image capture. Detect product category. Display excess sugar, excess salt, and trans fats content with individual measurements. Highlight metrics exceeding safe thresholds. Show binary 'Safe for Daily Use: YES/NO' recommendation. Reference generated icon at frontend/public/assets/generated/scanner-junkfood.dim_128x128.png. Verify the camera component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/JunkFoodMetrics.tsx",
+          "operation": "create",
+          "description": "Create component to display junk food metrics (sugar, salt, trans fats). Show measurements with visual indicators. Highlight excessive values in warning colors. Display YES/NO daily use recommendation prominently. Use language context for translations."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build Organic Verification Scanner with certification detection and health score comparison",
+      "acceptanceCriteria": [
+        "System detects presence of certified organic labels",
+        "Displays comparative health score between organic and processed versions",
+        "Lists 3-5 specific benefits of organic consumption",
+        "Clearly indicates if product is certified organic or not"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/OrganicScanner.tsx",
+          "operation": "create",
+          "description": "Create organic verification scanner page using camera component for image capture. Detect certified organic labels from images. Compare organic vs processed food health scores on numeric scale. Display 3-5 benefits of organic consumption in bullet-point format. Clearly indicate organic certification status. Reference generated icon at frontend/public/assets/generated/scanner-organic.dim_128x128.png. Verify the camera component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/OrganicComparison.tsx",
+          "operation": "create",
+          "description": "Create component to display organic vs processed health score comparison. Show numeric scores side-by-side with visual comparison chart. List organic benefits in bullet points. Use language context for translations."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement Packaging & Safety Scanner for damage, expiry, and tamper detection",
+      "acceptanceCriteria": [
+        "System detects visible package damage from images",
+        "Expiry date extracted and validated against current date",
+        "Tampered or broken seals identified visually",
+        "Overall safety status provided (Safe/Damaged/Expired/Tampered)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PackagingScanner.tsx",
+          "operation": "create",
+          "description": "Create packaging & safety scanner page using camera component for image capture. Analyze package images to detect physical damage. Extract and validate expiry dates with warnings for expired products. Identify tampered or broken seals. Provide overall packaging safety assessment (Safe/Damaged/Expired/Tampered). Reference generated icon at frontend/public/assets/generated/scanner-packaging.dim_128x128.png. Verify the camera component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/PackagingSafetyResult.tsx",
+          "operation": "create",
+          "description": "Create component to display packaging safety results. Show damage detection status, expiry date with validation, seal integrity status, and overall safety assessment. Use color coding for different statuses. Use language context for translations."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create Personalized Health Mode with user profile form and customized warnings",
+      "acceptanceCriteria": [
+        "Profile form collects age, weight, and health conditions",
+        "Health conditions stored securely and persistently",
+        "Scanner results include personalized warnings when relevant",
+        "Specific condition-based recommendations displayed (e.g., 'Not recommended for BP patients')"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HealthProfile.tsx",
+          "operation": "create",
+          "description": "Create health profile page with form collecting age, weight, and optional health conditions (diabetes, blood pressure, heart disease, allergies). Save profile using saveUserHealthProfile backend method. Store health conditions in localStorage for persistence. Provide edit functionality for existing profiles."
+        },
+        {
+          "path": "frontend/src/hooks/useHealthProfile.ts",
+          "operation": "create",
+          "description": "Create hook to manage user health profile state. Load profile from backend using getUserHealthProfile. Provide functions to save and update profile. Include health condition data in state. Use localStorage for client-side persistence."
+        },
+        {
+          "path": "frontend/src/components/PersonalizedWarnings.tsx",
+          "operation": "create",
+          "description": "Create component to display personalized health warnings based on user profile. Show condition-specific recommendations (e.g., 'Not recommended for BP patients'). Use health profile hook to access user conditions. Display warnings prominently in scanner results. Use language context for translations."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Build AI Health Risk Score system with disease prediction and consumption warnings",
+      "acceptanceCriteria": [
+        "Every scan generates a numeric health score from 0-100",
+        "Long-term disease risks listed (e.g., diabetes risk, cardiovascular risk)",
+        "Daily consumption warnings clearly displayed",
+        "Recommendations include safe consumption frequency"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HealthRiskScore.tsx",
+          "operation": "create",
+          "description": "Create component to display AI health risk score (0-100) for scanned products. Show long-term disease risk predictions (diabetes, cardiovascular, etc.). Display daily consumption warnings with frequency recommendations. Use visual progress bar or gauge for score display. Include personalized warnings if user has health profile. Use language context for translations."
+        },
+        {
+          "path": "frontend/src/utils/healthScoring.ts",
+          "operation": "create",
+          "description": "Create utility functions for health risk score calculation. Calculate 0-100 safety score based on product data. Determine long-term disease risks. Generate consumption frequency recommendations. Integrate user health profile for personalized scoring."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement Integrated Helpline System with direct call functionality",
+      "acceptanceCriteria": [
+        "Helpline section lists all four helpline categories",
+        "Each helpline displays the correct phone number",
+        "Call Now button triggers phone dialer with pre-populated number",
+        "Helpline numbers are accurate for India"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Helplines.tsx",
+          "operation": "create",
+          "description": "Create helplines page with four sections: food safety complaint helpline, consumer helpline, ambulance, and emergency numbers. Display accurate India-specific phone numbers. Include 'Call Now' button for each that triggers phone dialer with tel: URI. Use card layout for clear organization. Use language context for section labels."
+        },
+        {
+          "path": "frontend/src/data/helplineNumbers.ts",
+          "operation": "create",
+          "description": "Create data file containing accurate Indian helpline numbers for food safety complaints, consumer protection, ambulance (102/108), and emergency services (100/112). Structure as typed constant for type safety."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Create Regional Safety Heat Map with crowd-sourced reporting",
+      "acceptanceCriteria": [
+        "Heat map visualizes high-risk product areas geographically",
+        "User can submit safety reports for products in their area",
+        "Map updates based on crowd-sourced reports",
+        "Most adulterated products listed by region"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SafetyHeatMap.tsx",
+          "operation": "create",
+          "description": "Create regional safety heat map page displaying most adulterated products by geographic area. Use visual heat map representation with color gradients. Load data using getRegionalSafetyData backend method. Show list of most adulterated products per region. Include region selector or auto-detect based on manual region input."
+        },
+        {
+          "path": "frontend/src/components/ProductReportForm.tsx",
+          "operation": "create",
+          "description": "Create crowd-sourced product safety report submission form. Collect product name, region, and safety concern details. Submit reports using recordRegionalSafetyData backend method. Show confirmation after successful submission. Use language context for form labels."
+        },
+        {
+          "path": "frontend/src/components/HeatMapVisualization.tsx",
+          "operation": "create",
+          "description": "Create heat map visualization component using color gradients to represent safety risk levels by region. Show region names and product counts. Use interactive elements for region selection. Support mobile-responsive display."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Build Awareness & Education Mode with tips, quiz, and facts",
+      "acceptanceCriteria": [
+        "New food safety tip displayed daily on home screen",
+        "Quiz contains at least 10 questions with multiple choice answers",
+        "Quiz displays score at completion",
+        "Did You Know section shows rotating food safety facts"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Education.tsx",
+          "operation": "create",
+          "description": "Create education page with three sections: daily rotating food safety tips, interactive mini quiz for students, and 'Did You Know?' section. Display tip of the day on this page. Link to quiz and facts sections. Reference generated educational illustration at frontend/public/assets/generated/education-visual.dim_800x600.png. Use language context for all content."
+        },
+        {
+          "path": "frontend/src/components/DailyTip.tsx",
+          "operation": "create",
+          "description": "Create component to display daily rotating food safety tip. Use date-based rotation logic to show different tip each day. Store tips in local data file. Use language context for translated tips."
+        },
+        {
+          "path": "frontend/src/pages/Quiz.tsx",
+          "operation": "create",
+          "description": "Create interactive quiz page with at least 10 multiple-choice questions about food safety. Track user answers. Display score at completion with feedback. Allow quiz restart. Use language context for questions and answers."
+        },
+        {
+          "path": "frontend/src/data/quizQuestions.ts",
+          "operation": "create",
+          "description": "Create data file containing at least 10 food safety quiz questions with multiple choice options and correct answers. Structure for multilingual support with translation keys."
+        },
+        {
+          "path": "frontend/src/components/DidYouKnow.tsx",
+          "operation": "create",
+          "description": "Create component displaying rotating food safety facts in 'Did You Know?' format. Show one fact at a time with navigation to see more facts. Use language context for translated facts."
+        },
+        {
+          "path": "frontend/src/data/safetyTips.ts",
+          "operation": "create",
+          "description": "Create data file containing daily food safety tips and interesting facts. Structure with translation keys for multilingual support."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Design homepage with scanner grid, accessibility mode, and dark mode",
+      "acceptanceCriteria": [
+        "Homepage uses green and blue as dominant colors",
+        "Central scan button is visually prominent and larger than other elements",
+        "Six scanner type icons arranged in organized grid",
+        "Accessibility mode increases font sizes and simplifies UI",
+        "Dark mode toggle switches entire app theme"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "create",
+          "description": "Create homepage with clean modern interface using green and blue color scheme. Display large central scan button prominently. Show six scanner type icons in organized grid layout (Adulteration, Ingredient, License, Junk Food, Organic, Packaging) linking to respective scanner pages. Include daily food safety tip section. Reference generated app logo at frontend/public/assets/generated/logo.dim_256x256.png and hero banner at frontend/public/assets/generated/hero-banner.dim_1200x600.png. Use language selector component in header."
+        },
+        {
+          "path": "frontend/src/components/ScannerGrid.tsx",
+          "operation": "create",
+          "description": "Create scanner grid component displaying six scanner type cards with icons and labels. Use generated scanner icons: scanner-adulteration.dim_128x128.png, scanner-ingredient.dim_128x128.png, scanner-license.dim_128x128.png, scanner-junkfood.dim_128x128.png, scanner-organic.dim_128x128.png, scanner-packaging.dim_128x128.png from frontend/public/assets/generated/. Make cards clickable to navigate to respective scanner pages. Use responsive grid layout. Use language context for scanner names."
+        },
+        {
+          "path": "frontend/src/contexts/ThemeContext.tsx",
+          "operation": "create",
+          "description": "Create theme context providing dark mode state and toggle function. Store theme preference in localStorage. Apply theme class to document root for global theme switching."
+        },
+        {
+          "path": "frontend/src/contexts/AccessibilityContext.tsx",
+          "operation": "create",
+          "description": "Create accessibility context providing accessibility mode state and toggle function. Store preference in localStorage. When enabled, increase font sizes and simplify navigation for elderly users."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component with header containing app logo, language selector, theme toggle, and accessibility toggle. Include navigation menu with links to Home, Education, Heat Map, Helplines, and Health Profile. Use mobile-responsive design. Apply theme and accessibility settings from contexts."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to implement green and blue safety theme as primary colors. Define CSS custom properties for theme colors. Add dark mode color variations. Include accessibility mode font size increases. Ensure mobile-responsive base styles."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Update Tailwind configuration to include green and blue as primary theme colors in the color palette. Configure dark mode using class strategy. Add accessibility-related spacing and typography utilities."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Implement camera capture functionality with gallery upload and permissions handling",
+      "acceptanceCriteria": [
+        "Users can capture photos using device camera",
+        "Users can select images from gallery",
+        "Camera permissions requested and handled gracefully",
+        "Images optimized for processing before upload"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useImageCapture.ts",
+          "operation": "create",
+          "description": "Create hook managing image capture and upload workflow. Use the camera component for camera access and photo capture. Support gallery file selection via file input. Handle camera permissions gracefully with error messages. Optimize images for processing before upload using canvas resizing. Return captured/selected image as File or ExternalBlob. Verify the camera component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/imageOptimization.ts",
+          "operation": "create",
+          "description": "Create utility functions for image optimization. Resize images to appropriate dimensions for processing. Compress images while maintaining quality. Convert to appropriate format. Return optimized File or Blob."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire all created pages and components into the app router. Add routes for Home, AdulterationScanner, IngredientScanner, LicenseScanner, JunkFoodScanner, OrganicScanner, PackagingScanner, HealthProfile, SafetyHeatMap, Education, Quiz, and Helplines. Wrap app with Layout component, ThemeContext, AccessibilityContext, and LanguageContext providers."
+        }
+      ]
+    }
+  ]
+}

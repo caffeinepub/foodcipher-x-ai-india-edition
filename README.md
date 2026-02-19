@@ -1,2 +1,3 @@
-# foodcipher-x-ai-india-edition
-Exported from Caffeine project: FoodCipher X AI – India Edition
+## FoodCipher X AI – India Edition
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

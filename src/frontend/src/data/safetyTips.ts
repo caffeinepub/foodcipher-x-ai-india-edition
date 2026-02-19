@@ -1,0 +1,30 @@
+export const safetyTips = [
+  'Always check the FSSAI license number on packaged foods before purchasing.',
+  'Look for the expiry date and manufacturing date on all food products.',
+  'Avoid products with damaged or tampered packaging.',
+  'Read ingredient lists carefully to identify harmful additives.',
+  'Store food at proper temperatures to prevent contamination.',
+  'Wash fruits and vegetables thoroughly before consumption.',
+  'Check for organic certification labels when buying organic products.',
+  'Limit consumption of foods high in trans fats and artificial colors.',
+  'Be cautious of unusually low prices - they may indicate adulteration.',
+  'Report suspicious food products to the Food Safety Authority.',
+  'Keep raw and cooked foods separate to prevent cross-contamination.',
+  'Use clean utensils and surfaces when preparing food.',
+  'Avoid street food from unhygienic vendors.',
+  'Check for proper sealing on packaged products.',
+  'Be aware of common adulterants in milk, oil, and spices.',
+];
+
+export const didYouKnowFacts = [
+  'India has over 22 official languages, and food safety information should be accessible in all of them.',
+  'The FSSAI (Food Safety and Standards Authority of India) was established in 2008.',
+  'Adulteration of food is a punishable offense under Indian law.',
+  'E-numbers are codes for food additives approved for use in the European Union.',
+  'Organic food is grown without synthetic pesticides and fertilizers.',
+  'Trans fats increase the risk of heart disease and should be limited.',
+  'Reading nutrition labels can help you make healthier food choices.',
+  'Proper food storage can prevent up to 40% of food wastage.',
+  'The green dot on packaging indicates vegetarian food in India.',
+  'Brown dot indicates non-vegetarian food products.',
+];
