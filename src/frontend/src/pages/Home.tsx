@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router';
 import { useLanguage } from '../contexts/LanguageContext';
-import { Scan } from 'lucide-react';
+import { Scan, MessageCircle } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import ScannerGrid from '../components/ScannerGrid';
@@ -42,6 +42,27 @@ export default function Home() {
       <div className="mt-12">
         <h2 className="text-3xl font-bold text-center mb-8">Choose Your Scanner</h2>
         <ScannerGrid />
+      </div>
+
+      <div className="mt-8">
+        <Card
+          className="cursor-pointer hover:shadow-lg transition-shadow bg-gradient-to-br from-primary/10 to-chart-2/10 border-primary/20"
+          onClick={() => navigate({ to: '/chatbot' })}
+        >
+          <CardHeader>
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-full bg-primary/20">
+                <MessageCircle className="h-8 w-8 text-primary" />
+              </div>
+              <div>
+                <CardTitle className="text-xl">{t('chatbot.title')}</CardTitle>
+                <CardDescription className="mt-1">
+                  {t('chatbot.cardDescription')}
+                </CardDescription>
+              </div>
+            </div>
+          </CardHeader>
+        </Card>
       </div>
     </div>
   );

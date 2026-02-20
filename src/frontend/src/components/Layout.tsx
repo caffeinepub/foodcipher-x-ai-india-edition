@@ -1,12 +1,11 @@
 import { Outlet, useNavigate } from '@tanstack/react-router';
-import { Menu, Moon, Sun, Accessibility, Globe } from 'lucide-react';
+import { Menu, Moon, Sun, Accessibility, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { useAccessibility } from '../contexts/AccessibilityContext';
 import { Button } from './ui/button';
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
 import LanguageSelector from './LanguageSelector';
-import { SiX } from 'react-icons/si';
 
 export default function Layout() {
   const { t } = useLanguage();
@@ -17,6 +16,7 @@ export default function Layout() {
   const navItems = [
     { label: t('home'), path: '/' },
     { label: t('education'), path: '/education' },
+    { label: t('layout.askAI'), path: '/chatbot', icon: MessageCircle },
     { label: t('heatMap'), path: '/heat-map' },
     { label: t('helplines'), path: '/helplines' },
     { label: t('healthProfile'), path: '/health-profile' },
@@ -39,9 +39,10 @@ export default function Layout() {
                     <Button
                       key={item.path}
                       variant="ghost"
-                      className="justify-start"
+                      className="justify-start gap-2"
                       onClick={() => navigate({ to: item.path })}
                     >
+                      {item.icon && <item.icon className="h-4 w-4" />}
                       {item.label}
                     </Button>
                   ))}
@@ -63,7 +64,9 @@ export default function Layout() {
                 key={item.path}
                 variant="ghost"
                 onClick={() => navigate({ to: item.path })}
+                className="gap-2"
               >
+                {item.icon && <item.icon className="h-4 w-4" />}
                 {item.label}
               </Button>
             ))}

@@ -10,11 +10,16 @@ import LicenseScanner from './pages/LicenseScanner';
 import JunkFoodScanner from './pages/JunkFoodScanner';
 import OrganicScanner from './pages/OrganicScanner';
 import PackagingScanner from './pages/PackagingScanner';
+import VegetarianScanner from './pages/VegetarianScanner';
+import CertificationDecoder from './pages/CertificationDecoder';
+import VeganScanner from './pages/VeganScanner';
+import TextReport from './pages/TextReport';
 import HealthProfile from './pages/HealthProfile';
 import SafetyHeatMap from './pages/SafetyHeatMap';
 import Education from './pages/Education';
 import Quiz from './pages/Quiz';
 import Helplines from './pages/Helplines';
+import Chatbot from './pages/Chatbot';
 
 const rootRoute = createRootRoute({
   component: Layout,
@@ -62,6 +67,30 @@ const packagingRoute = createRoute({
   component: PackagingScanner,
 });
 
+const vegetarianRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/vegetarian-scanner',
+  component: VegetarianScanner,
+});
+
+const certificationRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/certification-decoder',
+  component: CertificationDecoder,
+});
+
+const veganRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/vegan-scanner',
+  component: VeganScanner,
+});
+
+const textReportRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/text-report',
+  component: TextReport,
+});
+
 const healthProfileRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/health-profile',
@@ -92,6 +121,12 @@ const helplinesRoute = createRoute({
   component: Helplines,
 });
 
+const chatbotRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/chatbot',
+  component: Chatbot,
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   adulterationRoute,
@@ -100,11 +135,16 @@ const routeTree = rootRoute.addChildren([
   junkFoodRoute,
   organicRoute,
   packagingRoute,
+  vegetarianRoute,
+  certificationRoute,
+  veganRoute,
+  textReportRoute,
   healthProfileRoute,
   heatMapRoute,
   educationRoute,
   quizRoute,
   helplinesRoute,
+  chatbotRoute,
 ]);
 
 const router = createRouter({ routeTree });

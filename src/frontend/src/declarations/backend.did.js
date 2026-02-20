@@ -24,6 +24,36 @@ export const RiskLevel = IDL.Variant({
   'dangerous' : IDL.Null,
   'moderate' : IDL.Null,
 });
+export const UserRole = IDL.Variant({
+  'admin' : IDL.Null,
+  'user' : IDL.Null,
+  'guest' : IDL.Null,
+});
+export const CertificationMark = IDL.Record({
+  'meaning' : IDL.Text,
+  'markName' : IDL.Text,
+  'complianceStandards' : IDL.Text,
+  'issuingAuthority' : IDL.Text,
+});
+export const CertificationMarksDecodeResult = IDL.Record({
+  'detectedMarks' : IDL.Vec(CertificationMark),
+});
+export const AdulterantReport = IDL.Record({
+  'reporterLocation' : IDL.Text,
+  'productName' : IDL.Text,
+  'problemExplanation' : IDL.Text,
+  'timestamp' : IDL.Int,
+  'visualAppearance' : IDL.Text,
+  'reporter' : IDL.Principal,
+  'adulterantDescription' : IDL.Text,
+});
+export const UserProfile = IDL.Record({ 'name' : IDL.Text });
+export const ChatMessage = IDL.Record({
+  'isAI' : IDL.Bool,
+  'sender' : IDL.Principal,
+  'message' : IDL.Text,
+  'timestamp' : IDL.Int,
+});
 export const FSSAILicenseValidation = IDL.Record({
   'isDuplicate' : IDL.Bool,
   'expirationDate' : IDL.Opt(IDL.Text),
@@ -38,12 +68,10 @@ export const IngredientAnalysis = IDL.Record({
 });
 export const ExternalBlob = IDL.Vec(IDL.Nat8);
 export const ProductAssessment = IDL.Record({
-  'id' : IDL.Nat,
   'blob' : ExternalBlob,
   'assessmentValue' : IDL.Nat,
 });
 export const ProductScan = IDL.Record({
-  'id' : IDL.Nat,
   'productName' : IDL.Text,
   'riskLevel' : RiskLevel,
 });
@@ -54,6 +82,18 @@ export const RegionalSafetyData = IDL.Record({
 export const UserHealthProfile = IDL.Record({
   'age' : IDL.Nat,
   'weight' : IDL.Nat,
+});
+export const VeganComplianceScanResult = IDL.Record({
+  'veganAlternatives' : IDL.Vec(IDL.Text),
+  'animalDerivedIngredients' : IDL.Vec(IDL.Tuple(IDL.Text, IDL.Text)),
+  'veganCertificationDetected' : IDL.Bool,
+  'isVegan' : IDL.Bool,
+});
+export const VegetarianScanResult = IDL.Record({
+  'certificationDetected' : IDL.Bool,
+  'confidenceScore' : IDL.Float64,
+  'isVegetarian' : IDL.Bool,
+  'hiddenIngredients' : IDL.Vec(IDL.Text),
 });
 
 export const idlService = IDL.Service({
@@ -83,16 +123,32 @@ export const idlService = IDL.Service({
       [],
     ),
   '_caffeineStorageUpdateGatewayPrincipals' : IDL.Func([], [], []),
+  '_initializeAccessControlWithSecret' : IDL.Func([IDL.Text], [], []),
   'addFSSAILicense' : IDL.Func(
       [IDL.Text, IDL.Bool, IDL.Opt(IDL.Text), IDL.Bool, IDL.Opt(IDL.Text)],
       [],
       [],
     ),
   'addProductScan' : IDL.Func([IDL.Text, RiskLevel], [], []),
+  'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
+  'decodeCertificationMarks' : IDL.Func(
+      [IDL.Vec(CertificationMark)],
+      [CertificationMarksDecodeResult],
+      ['query'],
+    ),
+  'getAdulterantReport' : IDL.Func([IDL.Nat], [AdulterantReport], ['query']),
+  'getCallerUserProfile' : IDL.Func([], [IDL.Opt(UserProfile)], ['query']),
+  'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
+  'getChatHistory' : IDL.Func([], [IDL.Vec(ChatMessage)], ['query']),
   'getFSSAILicense' : IDL.Func([IDL.Text], [FSSAILicenseValidation], ['query']),
   'getIngredientAnalysis' : IDL.Func(
       [IDL.Text],
       [IngredientAnalysis],
+      ['query'],
+    ),
+  'getMessagesForUserQuery' : IDL.Func(
+      [IDL.Principal],
+      [IDL.Vec(ChatMessage)],
       ['query'],
     ),
   'getProductAssessment' : IDL.Func([IDL.Nat], [ProductAssessment], ['query']),
@@ -107,13 +163,41 @@ export const idlService = IDL.Service({
       [UserHealthProfile],
       ['query'],
     ),
+  'getUserProfile' : IDL.Func(
+      [IDL.Principal],
+      [IDL.Opt(UserProfile)],
+      ['query'],
+    ),
+  'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
+  'performVeganComplianceScan' : IDL.Func(
+      [
+        IDL.Bool,
+        IDL.Bool,
+        IDL.Vec(IDL.Tuple(IDL.Text, IDL.Text)),
+        IDL.Vec(IDL.Text),
+      ],
+      [VeganComplianceScanResult],
+      [],
+    ),
+  'performVegetarianScan' : IDL.Func(
+      [IDL.Bool, IDL.Bool, IDL.Vec(IDL.Text), IDL.Float64],
+      [VegetarianScanResult],
+      [],
+    ),
   'recordRegionalSafetyData' : IDL.Func([IDL.Text, IDL.Nat], [], []),
+  'saveCallerUserProfile' : IDL.Func([UserProfile], [], []),
   'saveIngredientAnalysis' : IDL.Func(
       [IDL.Text, IDL.Vec(IDL.Text), IDL.Vec(IDL.Text)],
       [],
       [],
     ),
   'saveUserHealthProfile' : IDL.Func([IDL.Nat, IDL.Nat], [], []),
+  'sendChatMessage' : IDL.Func([IDL.Text], [IDL.Text], []),
+  'submitAdulterantReport' : IDL.Func(
+      [IDL.Text, IDL.Text, IDL.Text, IDL.Text, IDL.Text],
+      [],
+      [],
+    ),
   'uploadProductAssessment' : IDL.Func([ExternalBlob, IDL.Nat], [], []),
 });
 
@@ -136,6 +220,36 @@ export const idlFactory = ({ IDL }) => {
     'dangerous' : IDL.Null,
     'moderate' : IDL.Null,
   });
+  const UserRole = IDL.Variant({
+    'admin' : IDL.Null,
+    'user' : IDL.Null,
+    'guest' : IDL.Null,
+  });
+  const CertificationMark = IDL.Record({
+    'meaning' : IDL.Text,
+    'markName' : IDL.Text,
+    'complianceStandards' : IDL.Text,
+    'issuingAuthority' : IDL.Text,
+  });
+  const CertificationMarksDecodeResult = IDL.Record({
+    'detectedMarks' : IDL.Vec(CertificationMark),
+  });
+  const AdulterantReport = IDL.Record({
+    'reporterLocation' : IDL.Text,
+    'productName' : IDL.Text,
+    'problemExplanation' : IDL.Text,
+    'timestamp' : IDL.Int,
+    'visualAppearance' : IDL.Text,
+    'reporter' : IDL.Principal,
+    'adulterantDescription' : IDL.Text,
+  });
+  const UserProfile = IDL.Record({ 'name' : IDL.Text });
+  const ChatMessage = IDL.Record({
+    'isAI' : IDL.Bool,
+    'sender' : IDL.Principal,
+    'message' : IDL.Text,
+    'timestamp' : IDL.Int,
+  });
   const FSSAILicenseValidation = IDL.Record({
     'isDuplicate' : IDL.Bool,
     'expirationDate' : IDL.Opt(IDL.Text),
@@ -150,12 +264,10 @@ export const idlFactory = ({ IDL }) => {
   });
   const ExternalBlob = IDL.Vec(IDL.Nat8);
   const ProductAssessment = IDL.Record({
-    'id' : IDL.Nat,
     'blob' : ExternalBlob,
     'assessmentValue' : IDL.Nat,
   });
   const ProductScan = IDL.Record({
-    'id' : IDL.Nat,
     'productName' : IDL.Text,
     'riskLevel' : RiskLevel,
   });
@@ -164,6 +276,18 @@ export const idlFactory = ({ IDL }) => {
     'productCount' : IDL.Nat,
   });
   const UserHealthProfile = IDL.Record({ 'age' : IDL.Nat, 'weight' : IDL.Nat });
+  const VeganComplianceScanResult = IDL.Record({
+    'veganAlternatives' : IDL.Vec(IDL.Text),
+    'animalDerivedIngredients' : IDL.Vec(IDL.Tuple(IDL.Text, IDL.Text)),
+    'veganCertificationDetected' : IDL.Bool,
+    'isVegan' : IDL.Bool,
+  });
+  const VegetarianScanResult = IDL.Record({
+    'certificationDetected' : IDL.Bool,
+    'confidenceScore' : IDL.Float64,
+    'isVegetarian' : IDL.Bool,
+    'hiddenIngredients' : IDL.Vec(IDL.Text),
+  });
   
   return IDL.Service({
     '_caffeineStorageBlobIsLive' : IDL.Func(
@@ -192,12 +316,23 @@ export const idlFactory = ({ IDL }) => {
         [],
       ),
     '_caffeineStorageUpdateGatewayPrincipals' : IDL.Func([], [], []),
+    '_initializeAccessControlWithSecret' : IDL.Func([IDL.Text], [], []),
     'addFSSAILicense' : IDL.Func(
         [IDL.Text, IDL.Bool, IDL.Opt(IDL.Text), IDL.Bool, IDL.Opt(IDL.Text)],
         [],
         [],
       ),
     'addProductScan' : IDL.Func([IDL.Text, RiskLevel], [], []),
+    'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
+    'decodeCertificationMarks' : IDL.Func(
+        [IDL.Vec(CertificationMark)],
+        [CertificationMarksDecodeResult],
+        ['query'],
+      ),
+    'getAdulterantReport' : IDL.Func([IDL.Nat], [AdulterantReport], ['query']),
+    'getCallerUserProfile' : IDL.Func([], [IDL.Opt(UserProfile)], ['query']),
+    'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
+    'getChatHistory' : IDL.Func([], [IDL.Vec(ChatMessage)], ['query']),
     'getFSSAILicense' : IDL.Func(
         [IDL.Text],
         [FSSAILicenseValidation],
@@ -206,6 +341,11 @@ export const idlFactory = ({ IDL }) => {
     'getIngredientAnalysis' : IDL.Func(
         [IDL.Text],
         [IngredientAnalysis],
+        ['query'],
+      ),
+    'getMessagesForUserQuery' : IDL.Func(
+        [IDL.Principal],
+        [IDL.Vec(ChatMessage)],
         ['query'],
       ),
     'getProductAssessment' : IDL.Func(
@@ -224,13 +364,41 @@ export const idlFactory = ({ IDL }) => {
         [UserHealthProfile],
         ['query'],
       ),
+    'getUserProfile' : IDL.Func(
+        [IDL.Principal],
+        [IDL.Opt(UserProfile)],
+        ['query'],
+      ),
+    'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
+    'performVeganComplianceScan' : IDL.Func(
+        [
+          IDL.Bool,
+          IDL.Bool,
+          IDL.Vec(IDL.Tuple(IDL.Text, IDL.Text)),
+          IDL.Vec(IDL.Text),
+        ],
+        [VeganComplianceScanResult],
+        [],
+      ),
+    'performVegetarianScan' : IDL.Func(
+        [IDL.Bool, IDL.Bool, IDL.Vec(IDL.Text), IDL.Float64],
+        [VegetarianScanResult],
+        [],
+      ),
     'recordRegionalSafetyData' : IDL.Func([IDL.Text, IDL.Nat], [], []),
+    'saveCallerUserProfile' : IDL.Func([UserProfile], [], []),
     'saveIngredientAnalysis' : IDL.Func(
         [IDL.Text, IDL.Vec(IDL.Text), IDL.Vec(IDL.Text)],
         [],
         [],
       ),
     'saveUserHealthProfile' : IDL.Func([IDL.Nat, IDL.Nat], [], []),
+    'sendChatMessage' : IDL.Func([IDL.Text], [IDL.Text], []),
+    'submitAdulterantReport' : IDL.Func(
+        [IDL.Text, IDL.Text, IDL.Text, IDL.Text, IDL.Text],
+        [],
+        [],
+      ),
     'uploadProductAssessment' : IDL.Func([ExternalBlob, IDL.Nat], [], []),
   });
 };

@@ -1,305 +1,146 @@
 {
   "kind": "build_request",
-  "title": "Build FoodCipher X AI – India Edition with multilingual support and specialized food safety scanners",
+  "title": "Add AI chatbot for food safety queries and code explanations",
   "projectName": "FoodCipher X AI",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-1",
-      "text": "Implement language selection system supporting all 22 official Indian languages (Hindi, English, Urdu, Bengali, Tamil, Telugu, Marathi, Gujarati, Punjabi, Kannada, Malayalam, Odia, Assamese, Sanskrit, Konkani, Manipuri, Nepali, Bodo, Santhali, Maithili, Dogri, Kashmiri) with manual selection dropdown and persistence across sessions",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "The app must support all 22 official Indian languages",
-          "Manual selection option"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Language selector displays all 22 languages",
-        "Selected language persists across app sessions",
-        "All UI text updates immediately when language changes"
-      ]
-    },
-    {
-      "id": "REQ-2",
-      "text": "Create Adulteration Scanner feature with image upload capability that displays contamination percentage (0-100%), risk level classification (Safe/Moderate/Dangerous), and color-coded indicator (green for safe, yellow for moderate, red for dangerous)",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Adulteration Scanner: Detect micro-level adulterants. Show contamination percentage. Risk color indicator: 🟢 Safe 🟡 Moderate 🔴 Dangerous"
-        ]
-      },
-      "acceptanceCriteria": [
-        "User can upload or capture food image",
-        "System displays contamination percentage as numeric value",
-        "Risk level shown with appropriate color coding",
-        "Results display in selected language"
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "text": "Build Ingredient & E-Code Scanner that accepts ingredient label images, extracts text via OCR, decodes E-number chemical codes, highlights the most harmful ingredient with visual emphasis, and displays categorized short-term and long-term health risks",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Ingredient & E-Code Scanner: OCR scan ingredient list. Decode chemical codes. Highlight most harmful ingredient. Show short-term & long-term health risks"
-        ]
-      },
-      "acceptanceCriteria": [
-        "OCR successfully extracts ingredient text from images",
-        "E-codes are decoded and displayed with full chemical names",
-        "Most harmful ingredient is visually highlighted",
-        "Health risks separated into short-term and long-term categories"
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "text": "Implement FSSAI License & Certificate Scanner that reads FSSAI license numbers from images, validates license authenticity, checks expiration status, detects duplicate licenses, supports QR code scanning, and displays clear verification results (Valid/Expired/Fake/Duplicate)",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "License & Certificate Scanner: Scan FSSAI license number. Detect fake / expired / duplicate licenses. QR authentication system. Show verification result clearly"
-        ]
-      },
-      "acceptanceCriteria": [
-        "System extracts FSSAI license number from image or QR code",
-        "License validation returns one of: Valid, Expired, Fake, or Duplicate",
-        "Verification results displayed clearly with status indicator",
-        "QR code scanning functions reliably"
-      ]
-    },
-    {
-      "id": "REQ-5",
-      "text": "Create Junk Food Risk Scanner specialized for chips, soft drinks, and processed foods that detects excess sugar, excess salt, and trans fats content, displays individual measurements, and provides binary 'Safe for Daily Use: YES/NO' recommendation",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Junk Food Risk Scanner: Specially designed for chips, soft drinks, processed food. Detect: Excess sugar, Excess salt, Trans fats. Show 'Safe for Daily Use: YES / NO'"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Scanner identifies product category (chips/soft drinks/processed food)",
-        "Displays sugar, salt, and trans fat measurements",
-        "Provides clear YES/NO daily use recommendation",
-        "Highlights which metrics exceed safe thresholds"
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "text": "Build Organic Verification Scanner that identifies certified organic labels from images, compares organic vs processed food health scores on a numeric scale, and displays benefits of organic consumption in bullet-point format",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Organic Verification Scanner: Detect certified organic labels. Compare organic vs processed health score. Show benefits of organic consumption"
-        ]
-      },
-      "acceptanceCriteria": [
-        "System detects presence of certified organic labels",
-        "Displays comparative health score between organic and processed versions",
-        "Lists 3-5 specific benefits of organic consumption",
-        "Clearly indicates if product is certified organic or not"
-      ]
-    },
-    {
-      "id": "REQ-7",
-      "text": "Implement Packaging & Safety Scanner that analyzes package images to detect physical damage, extracts and validates expiry dates with warning for expired products, identifies tampered or broken seals, and provides overall packaging safety assessment",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Packaging & Safety Scanner: Detect damaged packaging. Check expiry date. Identify tampered seals"
-        ]
-      },
-      "acceptanceCriteria": [
-        "System detects visible package damage from images",
-        "Expiry date extracted and validated against current date",
-        "Tampered or broken seals identified visually",
-        "Overall safety status provided (Safe/Damaged/Expired/Tampered)"
-      ]
-    },
-    {
-      "id": "REQ-8",
-      "text": "Create Personalized Health Mode with user profile form collecting age, weight, and optional health conditions (diabetes, blood pressure, heart disease, allergies), and use this data to customize warnings and recommendations across all scanner results",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Personalized Health Mode: Users can enter: Age, Weight, Health conditions (optional). The app will: Personalize warnings. Show 'Not recommended for BP patients' etc."
-        ]
-      },
-      "acceptanceCriteria": [
-        "Profile form collects age, weight, and health conditions",
-        "Health conditions stored securely and persistently",
-        "Scanner results include personalized warnings when relevant",
-        "Specific condition-based recommendations displayed (e.g., 'Not recommended for BP patients')"
-      ]
-    },
-    {
-      "id": "REQ-9",
-      "text": "Build AI Health Risk Score system that calculates a 0-100 safety score for scanned products, predicts long-term disease risks associated with regular consumption, and displays daily consumption warnings with frequency recommendations",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "AI Health Risk Score: After scanning: Show Health Safety Score (0–100), Show long-term disease risk prediction, Highlight daily consumption warning"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Every scan generates a numeric health score from 0-100",
-        "Long-term disease risks listed (e.g., diabetes risk, cardiovascular risk)",
-        "Daily consumption warnings clearly displayed",
-        "Recommendations include safe consumption frequency"
-      ]
-    },
-    {
-      "id": "REQ-10",
-      "text": "Implement Integrated Helpline System with dedicated sections for food safety complaint helpline, consumer helpline, ambulance, and emergency numbers, each displaying the relevant contact number with a 'Call Now' button that initiates direct phone calls",
+      "id": "REQ-26",
+      "text": "Create a chatbot UI component that displays a chat interface with message history, user input field, and send button, styled consistently with the existing green/blue theme",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-2"
+          "msg-5"
         ],
         "quotes": [
-          "Integrated Helpline System: Food safety complaint helpline. Consumer helpline. Ambulance & emergency numbers. Direct 'Call Now' button"
+          "Add a chatbot to it so that people can ask the meaning of the codes"
         ]
       },
       "acceptanceCriteria": [
-        "Helpline section lists all four helpline categories",
-        "Each helpline displays the correct phone number",
-        "Call Now button triggers phone dialer with pre-populated number",
-        "Helpline numbers are accurate for India"
+        "Chat interface displays message history in a scrollable container",
+        "User input field accepts text queries with a send button",
+        "Messages are visually distinguished between user and bot responses",
+        "Component follows existing design system with green/blue color scheme",
+        "Chat interface is accessible via navigation from the main layout"
       ]
     },
     {
-      "id": "REQ-11",
-      "text": "Create Regional Safety Heat Map feature that displays the most adulterated products in the user's geographic area using visual heat map representation, and implement crowd-sourced reporting system allowing users to submit product safety reports that contribute to the heat map data",
-      "target": "both",
+      "id": "REQ-27",
+      "text": "Implement backend chat message handler that receives user queries and returns AI-generated responses about food adulteration, E-codes, ingredient meanings, and food safety topics",
+      "target": "backend",
       "source": {
         "messageIds": [
-          "msg-2"
+          "msg-5"
         ],
         "quotes": [
-          "Regional Safety Heat Map: Show most adulterated products in user's area. Crowd-sourced reporting system"
+          "it should have every minute knowledge of food adulteration",
+          "it also answers the queries of customer"
         ]
       },
       "acceptanceCriteria": [
-        "Heat map visualizes high-risk product areas geographically",
-        "User can submit safety reports for products in their area",
-        "Map updates based on crowd-sourced reports",
-        "Most adulterated products listed by region"
+        "Backend actor includes a query method that accepts a message string and returns a response string",
+        "Response includes knowledge about food adulteration detection and prevention",
+        "Response explains E-codes and chemical codes found in ingredients",
+        "Response answers customer queries about food safety, FSSAI regulations, and certification marks",
+        "Response provides information about vegetarian/vegan compliance and organic certification"
       ]
     },
     {
-      "id": "REQ-12",
-      "text": "Build Awareness & Education Mode with three components: daily rotating food safety tips, interactive mini quiz for students with multiple choice questions and scoring, and 'Did You Know?' section displaying interesting food safety facts",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Awareness & Education Mode: Daily food safety tips. Mini quiz for students. 'Did You Know?' section"
-        ]
-      },
-      "acceptanceCriteria": [
-        "New food safety tip displayed daily on home screen",
-        "Quiz contains at least 10 questions with multiple choice answers",
-        "Quiz displays score at completion",
-        "Did You Know section shows rotating food safety facts"
-      ]
-    },
-    {
-      "id": "REQ-13",
-      "text": "Design homepage with clean modern interface using green and blue color scheme as primary colors, featuring a large central scan button prominently placed, separate scanner type icons displayed in a grid layout (Adulteration, Ingredient, License, Junk Food, Organic, Packaging), accessibility mode for elderly users with larger text and simplified navigation, and dark mode toggle option",
+      "id": "REQ-28",
+      "text": "Create a dedicated chatbot page route (/chatbot) that renders the chat interface component and integrates with the backend chat handler",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "UI Design Requirements: Clean, modern interface. Green + Blue safety theme. Big central scan button. Separate scanner icons on homepage. Accessibility mode for elderly users. Dark mode support"
+          "msg-5"
         ]
       },
       "acceptanceCriteria": [
-        "Homepage uses green and blue as dominant colors",
-        "Central scan button is visually prominent and larger than other elements",
-        "Six scanner type icons arranged in organized grid",
-        "Accessibility mode increases font sizes and simplifies UI",
-        "Dark mode toggle switches entire app theme"
+        "New route /chatbot is registered in App.tsx router configuration",
+        "Page displays the chatbot UI component",
+        "User messages are sent to the backend chat handler via the actor",
+        "Bot responses are displayed in the chat interface",
+        "Loading state is shown while waiting for responses"
       ]
     },
     {
-      "id": "REQ-14",
-      "text": "Implement camera capture functionality for all scanner types, allowing users to either upload existing images from device gallery or capture new photos using device camera, with appropriate permissions handling and image quality optimization",
+      "id": "REQ-29",
+      "text": "Add chatbot navigation link to the main Layout header menu so users can access the chatbot from any page",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "The app must combine AI vision, OCR technology"
+          "msg-5"
         ]
       },
       "acceptanceCriteria": [
-        "Users can capture photos using device camera",
-        "Users can select images from gallery",
-        "Camera permissions requested and handled gracefully",
-        "Images optimized for processing before upload"
+        "Navigation menu includes a 'Chatbot' or 'Ask AI' link",
+        "Link navigates to the /chatbot route",
+        "Link is visually consistent with existing menu items",
+        "Link includes an appropriate icon (e.g., message bubble or robot icon)"
+      ]
+    },
+    {
+      "id": "REQ-30",
+      "text": "Implement chat message persistence in the backend to store conversation history per user, associated with their Internet Identity principal",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Chat messages are stored in the backend with userId, message content, timestamp, and isUser flag",
+        "Users can retrieve their previous chat history when returning to the chatbot",
+        "Chat history is isolated per user based on Internet Identity principal",
+        "Backend includes methods to store new messages and retrieve message history"
+      ]
+    },
+    {
+      "id": "REQ-31",
+      "text": "Add translation keys for chatbot UI labels (chat title, input placeholder, send button, empty state message) to the translations object for all 22 supported Indian languages",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Translation keys for chatbot UI are added to frontend/src/i18n/translations.ts",
+        "All 22 Indian languages have translations for chatbot labels",
+        "Chatbot component uses the translation function to display localized text"
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "text": "Add a chatbot card to the homepage below the scanner grid that provides quick access to the AI chatbot with a descriptive subtitle about asking food safety questions",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Chatbot card is displayed on the homepage below the existing scanner grid",
+        "Card includes an icon, title, and description explaining the chatbot feature",
+        "Card navigates to /chatbot when clicked",
+        "Card styling matches the existing scanner card design"
       ]
     }
   ],
   "constraints": [
-    "Must support all 22 official Indian languages listed",
-    "FSSAI license validation must use authentic verification methods",
-    "All scanner results must display in the user's selected language",
-    "Emergency helpline numbers must be accurate for India",
-    "App must function as a mobile-responsive web application"
+    "Do not modify the Internet Identity authentication flow or useInternetIdentity hook",
+    "Do not change the existing single-actor backend architecture",
+    "Maintain consistency with the existing green/blue color scheme",
+    "Preserve all existing scanner functionality and routes"
   ],
   "nonGoals": [
-    "Native mobile app development (iOS/Android specific features)",
-    "Real-time camera analysis without user-initiated scan",
-    "Integration with external AI services like OpenAI or cloud vision APIs",
-    "Actual laboratory testing of food samples",
-    "GPS-based automatic location detection for heat map",
-    "SMS or push notification systems",
-    "Social media integration for sharing scan results"
+    "Integration with external LLM APIs or AI services",
+    "Real-time WebSocket communication for chat",
+    "Voice input or text-to-speech for chatbot responses",
+    "Multi-user group chat functionality",
+    "Chatbot personality customization or avatar selection"
   ],
   "imageRequirements": {
-    "required": [
-      "App logo with green and blue color scheme, combining food and safety imagery such as a shield with wheat or leaf (logo.dim_256x256.png)",
-      "Adulteration scanner icon with droplet or microscope symbol in green (scanner-adulteration.dim_128x128.png)",
-      "Ingredient scanner icon with list or magnifying glass symbol in blue (scanner-ingredient.dim_128x128.png)",
-      "FSSAI license scanner icon with certificate or badge symbol in green (scanner-license.dim_128x128.png)",
-      "Junk food scanner icon with snack or warning symbol in orange (scanner-junkfood.dim_128x128.png)",
-      "Organic scanner icon with leaf or plant symbol in bright green (scanner-organic.dim_128x128.png)",
-      "Packaging scanner icon with box or seal symbol in blue (scanner-packaging.dim_128x128.png)",
-      "Hero banner image showing diverse Indian people using the app with food items, clean modern style (hero-banner.dim_1200x600.png)",
-      "Educational illustration showing food safety concept with colorful graphics suitable for all ages (education-visual.dim_800x600.png)"
-    ],
+    "required": [],
     "edits": []
   }
 }

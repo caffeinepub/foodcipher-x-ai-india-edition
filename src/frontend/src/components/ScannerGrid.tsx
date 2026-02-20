@@ -45,6 +45,27 @@ const scanners = [
     key: 'packagingScanner',
     description: 'Check packaging safety',
   },
+  {
+    id: 'vegetarian',
+    path: '/vegetarian-scanner',
+    icon: '/assets/generated/vegetarian-scanner-icon.dim_128x128.png',
+    key: 'vegetarianScanner',
+    description: 'Detect hidden non-veg ingredients',
+  },
+  {
+    id: 'certification',
+    path: '/certification-decoder',
+    icon: '/assets/generated/certification-decoder-icon.dim_128x128.png',
+    key: 'certificationDecoder',
+    description: 'Decode certification marks',
+  },
+  {
+    id: 'vegan',
+    path: '/vegan-scanner',
+    icon: '/assets/generated/vegan-scanner-icon.dim_128x128.png',
+    key: 'veganScanner',
+    description: 'Verify vegan compliance',
+  },
 ];
 
 export default function ScannerGrid() {

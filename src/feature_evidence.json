@@ -2,12 +2,76 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-implement-language-selection-system-supporting-all-22-official-indian-languages-hindi-english-urdu-bengali-tamil-telugu-marathi-gujarati-punjabi-kannada-malayalam-odia-assamese-sanskrit-konkani-manipuri-nepali-bodo-santhali-maithili-dogri-kashmiri-with-manual-selection-dropdown-and-persistence-across-sessions",
-      "featureTitle": "Implement language selection system supporting all 22 official Indian languages (Hindi, English, Urdu, Bengali, Tamil, Telugu, Marathi, Gujarati, Punjabi, Kannada, Malayalam, Odia, Assamese, Sanskrit, Konkani, Manipuri, Nepali, Bodo, Santhali, Maithili, Dogri, Kashmiri) with manual selection dropdown and persistence across sessions",
+      "featureId": "feature-create-a-chatbot-ui-component-that-displays-a-chat-interface-with-message-history-user-input-field-and-send-button-styled-consistently-with-the-existing-green-blue-theme",
+      "featureTitle": "Create a chatbot UI component that displays a chat interface with message history, user input field, and send button, styled consistently with the existing green/blue theme",
+      "files": [
+        "frontend/src/components/ChatInterface.tsx"
+      ],
+      "components": [
+        "qr-code@1.0.0",
+        "camera@1.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-26"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-dedicated-chatbot-page-route-chatbot-that-renders-the-chat-interface-component-and-integrates-with-the-backend-chat-handler",
+      "featureTitle": "Create a dedicated chatbot page route (/chatbot) that renders the chat interface component and integrates with the backend chat handler",
       "files": [
         "frontend/src/App.tsx",
-        "frontend/src/components/LanguageSelector.tsx",
-        "frontend/src/contexts/LanguageContext.tsx",
+        "frontend/src/pages/Chatbot.tsx"
+      ],
+      "components": [
+        "qr-code@1.0.0",
+        "camera@1.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-28"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-chatbot-navigation-link-to-the-main-layout-header-menu-so-users-can-access-the-chatbot-from-any-page",
+      "featureTitle": "Add chatbot navigation link to the main Layout header menu so users can access the chatbot from any page",
+      "files": [
+        "frontend/src/components/Layout.tsx"
+      ],
+      "components": [
+        "qr-code@1.0.0",
+        "camera@1.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-29"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-translation-keys-for-chatbot-ui-labels-chat-title-input-placeholder-send-button-empty-state-message-to-the-translations-object-for-all-22-supported-indian-languages",
+      "featureTitle": "Add translation keys for chatbot UI labels (chat title, input placeholder, send button, empty state message) to the translations object for all 22 supported Indian languages",
+      "files": [
         "frontend/src/i18n/translations.ts"
       ],
       "components": [
@@ -18,20 +82,19 @@
         "shadcn-ui@1.0.0",
         "build-template-react@1.0.0",
         "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
       ],
       "testIds": [
-        "REQ-1"
+        "REQ-31"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-create-adulteration-scanner-feature-with-image-upload-capability-that-displays-contamination-percentage-0-100-risk-level-classification-safe-moderate-dangerous-and-color-coded-indicator-green-for-safe-yellow-for-moderate-red-for-dangerous",
-      "featureTitle": "Create Adulteration Scanner feature with image upload capability that displays contamination percentage (0-100%), risk level classification (Safe/Moderate/Dangerous), and color-coded indicator (green for safe, yellow for moderate, red for dangerous)",
+      "featureId": "feature-add-a-chatbot-card-to-the-homepage-below-the-scanner-grid-that-provides-quick-access-to-the-ai-chatbot-with-a-descriptive-subtitle-about-asking-food-safety-questions",
+      "featureTitle": "Add a chatbot card to the homepage below the scanner grid that provides quick access to the AI chatbot with a descriptive subtitle about asking food safety questions",
       "files": [
-        "frontend/src/components/ImageUploadCapture.tsx",
-        "frontend/src/components/RiskLevelIndicator.tsx",
-        "frontend/src/pages/AdulterationScanner.tsx"
+        "frontend/src/pages/Home.tsx"
       ],
       "components": [
         "qr-code@1.0.0",
@@ -41,284 +104,11 @@
         "shadcn-ui@1.0.0",
         "build-template-react@1.0.0",
         "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
       ],
       "testIds": [
-        "REQ-2"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-build-ingredient-e-code-scanner-that-accepts-ingredient-label-images-extracts-text-via-ocr-decodes-e-number-chemical-codes-highlights-the-most-harmful-ingredient-with-visual-emphasis-and-displays-categorized-short-term-and-long-term-health-risks",
-      "featureTitle": "Build Ingredient & E-Code Scanner that accepts ingredient label images, extracts text via OCR, decodes E-number chemical codes, highlights the most harmful ingredient with visual emphasis, and displays categorized short-term and long-term health risks",
-      "files": [
-        "frontend/src/components/HealthRiskDisplay.tsx",
-        "frontend/src/components/IngredientList.tsx",
-        "frontend/src/pages/IngredientScanner.tsx"
-      ],
-      "components": [
-        "qr-code@1.0.0",
-        "camera@1.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-3"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-fssai-license-certificate-scanner-that-reads-fssai-license-numbers-from-images-validates-license-authenticity-checks-expiration-status-detects-duplicate-licenses-supports-qr-code-scanning-and-displays-clear-verification-results-valid-expired-fake-duplicate",
-      "featureTitle": "Implement FSSAI License & Certificate Scanner that reads FSSAI license numbers from images, validates license authenticity, checks expiration status, detects duplicate licenses, supports QR code scanning, and displays clear verification results (Valid/Expired/Fake/Duplicate)",
-      "files": [
-        "frontend/src/components/LicenseValidationResult.tsx",
-        "frontend/src/components/QRScanner.tsx",
-        "frontend/src/pages/LicenseScanner.tsx"
-      ],
-      "components": [
-        "qr-code@1.0.0",
-        "camera@1.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-4"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-create-junk-food-risk-scanner-specialized-for-chips-soft-drinks-and-processed-foods-that-detects-excess-sugar-excess-salt-and-trans-fats-content-displays-individual-measurements-and-provides-binary-safe-for-daily-use-yes-no-recommendation",
-      "featureTitle": "Create Junk Food Risk Scanner specialized for chips, soft drinks, and processed foods that detects excess sugar, excess salt, and trans fats content, displays individual measurements, and provides binary 'Safe for Daily Use: YES/NO' recommendation",
-      "files": [
-        "frontend/src/components/JunkFoodMetrics.tsx",
-        "frontend/src/pages/JunkFoodScanner.tsx"
-      ],
-      "components": [
-        "qr-code@1.0.0",
-        "camera@1.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-5"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-build-organic-verification-scanner-that-identifies-certified-organic-labels-from-images-compares-organic-vs-processed-food-health-scores-on-a-numeric-scale-and-displays-benefits-of-organic-consumption-in-bullet-point-format",
-      "featureTitle": "Build Organic Verification Scanner that identifies certified organic labels from images, compares organic vs processed food health scores on a numeric scale, and displays benefits of organic consumption in bullet-point format",
-      "files": [
-        "frontend/src/components/OrganicComparison.tsx",
-        "frontend/src/pages/OrganicScanner.tsx"
-      ],
-      "components": [
-        "qr-code@1.0.0",
-        "camera@1.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-6"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-packaging-safety-scanner-that-analyzes-package-images-to-detect-physical-damage-extracts-and-validates-expiry-dates-with-warning-for-expired-products-identifies-tampered-or-broken-seals-and-provides-overall-packaging-safety-assessment",
-      "featureTitle": "Implement Packaging & Safety Scanner that analyzes package images to detect physical damage, extracts and validates expiry dates with warning for expired products, identifies tampered or broken seals, and provides overall packaging safety assessment",
-      "files": [
-        "frontend/src/components/PackagingSafetyResult.tsx",
-        "frontend/src/pages/PackagingScanner.tsx"
-      ],
-      "components": [
-        "qr-code@1.0.0",
-        "camera@1.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-7"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-create-personalized-health-mode-with-user-profile-form-collecting-age-weight-and-optional-health-conditions-diabetes-blood-pressure-heart-disease-allergies-and-use-this-data-to-customize-warnings-and-recommendations-across-all-scanner-results",
-      "featureTitle": "Create Personalized Health Mode with user profile form collecting age, weight, and optional health conditions (diabetes, blood pressure, heart disease, allergies), and use this data to customize warnings and recommendations across all scanner results",
-      "files": [
-        "frontend/src/hooks/useHealthProfile.ts",
-        "frontend/src/pages/HealthProfile.tsx"
-      ],
-      "components": [
-        "qr-code@1.0.0",
-        "camera@1.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-8"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-build-ai-health-risk-score-system-that-calculates-a-0-100-safety-score-for-scanned-products-predicts-long-term-disease-risks-associated-with-regular-consumption-and-displays-daily-consumption-warnings-with-frequency-recommendations",
-      "featureTitle": "Build AI Health Risk Score system that calculates a 0-100 safety score for scanned products, predicts long-term disease risks associated with regular consumption, and displays daily consumption warnings with frequency recommendations",
-      "files": [
-        "frontend/src/components/HealthRiskScore.tsx"
-      ],
-      "components": [
-        "qr-code@1.0.0",
-        "camera@1.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-9"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-integrated-helpline-system-with-dedicated-sections-for-food-safety-complaint-helpline-consumer-helpline-ambulance-and-emergency-numbers-each-displaying-the-relevant-contact-number-with-a-call-now-button-that-initiates-direct-phone-calls",
-      "featureTitle": "Implement Integrated Helpline System with dedicated sections for food safety complaint helpline, consumer helpline, ambulance, and emergency numbers, each displaying the relevant contact number with a 'Call Now' button that initiates direct phone calls",
-      "files": [
-        "frontend/src/data/helplineNumbers.ts",
-        "frontend/src/pages/Helplines.tsx"
-      ],
-      "components": [
-        "qr-code@1.0.0",
-        "camera@1.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-10"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-create-regional-safety-heat-map-feature-that-displays-the-most-adulterated-products-in-the-user-s-geographic-area-using-visual-heat-map-representation-and-implement-crowd-sourced-reporting-system-allowing-users-to-submit-product-safety-reports-that-contribute-to-the-heat-map-data",
-      "featureTitle": "Create Regional Safety Heat Map feature that displays the most adulterated products in the user's geographic area using visual heat map representation, and implement crowd-sourced reporting system allowing users to submit product safety reports that contribute to the heat map data",
-      "files": [
-        "frontend/src/components/HeatMapVisualization.tsx",
-        "frontend/src/components/ProductReportForm.tsx",
-        "frontend/src/pages/SafetyHeatMap.tsx"
-      ],
-      "components": [
-        "qr-code@1.0.0",
-        "camera@1.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-11"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-build-awareness-education-mode-with-three-components-daily-rotating-food-safety-tips-interactive-mini-quiz-for-students-with-multiple-choice-questions-and-scoring-and-did-you-know-section-displaying-interesting-food-safety-facts",
-      "featureTitle": "Build Awareness & Education Mode with three components: daily rotating food safety tips, interactive mini quiz for students with multiple choice questions and scoring, and 'Did You Know?' section displaying interesting food safety facts",
-      "files": [
-        "frontend/src/components/DailyTip.tsx",
-        "frontend/src/components/DidYouKnow.tsx",
-        "frontend/src/data/quizQuestions.ts",
-        "frontend/src/data/safetyTips.ts",
-        "frontend/src/pages/Education.tsx",
-        "frontend/src/pages/Quiz.tsx"
-      ],
-      "components": [
-        "qr-code@1.0.0",
-        "camera@1.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-12"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-design-homepage-with-clean-modern-interface-using-green-and-blue-color-scheme-as-primary-colors-featuring-a-large-central-scan-button-prominently-placed-separate-scanner-type-icons-displayed-in-a-grid-layout-adulteration-ingredient-license-junk-food-organic-packaging-accessibility-mode-for-elderly-users-with-larger-text-and-simplified-navigation-and-dark-mode-toggle-option",
-      "featureTitle": "Design homepage with clean modern interface using green and blue color scheme as primary colors, featuring a large central scan button prominently placed, separate scanner type icons displayed in a grid layout (Adulteration, Ingredient, License, Junk Food, Organic, Packaging), accessibility mode for elderly users with larger text and simplified navigation, and dark mode toggle option",
-      "files": [
-        "frontend/src/components/Layout.tsx",
-        "frontend/src/components/ScannerGrid.tsx",
-        "frontend/src/contexts/AccessibilityContext.tsx",
-        "frontend/src/contexts/ThemeContext.tsx",
-        "frontend/src/index.css",
-        "frontend/src/pages/Home.tsx",
-        "frontend/tailwind.config.js"
-      ],
-      "components": [
-        "qr-code@1.0.0",
-        "camera@1.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-13"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-camera-capture-functionality-for-all-scanner-types-allowing-users-to-either-upload-existing-images-from-device-gallery-or-capture-new-photos-using-device-camera-with-appropriate-permissions-handling-and-image-quality-optimization",
-      "featureTitle": "Implement camera capture functionality for all scanner types, allowing users to either upload existing images from device gallery or capture new photos using device camera, with appropriate permissions handling and image quality optimization",
-      "files": [
-        "frontend/src/App.tsx"
-      ],
-      "components": [
-        "qr-code@1.0.0",
-        "camera@1.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-14"
+        "REQ-32"
       ],
       "confidence": "high"
     }

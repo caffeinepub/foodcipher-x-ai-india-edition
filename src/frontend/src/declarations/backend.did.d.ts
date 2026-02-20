@@ -10,6 +10,30 @@ import type { ActorMethod } from '@icp-sdk/core/agent';
 import type { IDL } from '@icp-sdk/core/candid';
 import type { Principal } from '@icp-sdk/core/principal';
 
+export interface AdulterantReport {
+  'reporterLocation' : string,
+  'productName' : string,
+  'problemExplanation' : string,
+  'timestamp' : bigint,
+  'visualAppearance' : string,
+  'reporter' : Principal,
+  'adulterantDescription' : string,
+}
+export interface CertificationMark {
+  'meaning' : string,
+  'markName' : string,
+  'complianceStandards' : string,
+  'issuingAuthority' : string,
+}
+export interface CertificationMarksDecodeResult {
+  'detectedMarks' : Array<CertificationMark>,
+}
+export interface ChatMessage {
+  'isAI' : boolean,
+  'sender' : Principal,
+  'message' : string,
+  'timestamp' : bigint,
+}
 export type ExternalBlob = Uint8Array;
 export interface FSSAILicenseValidation {
   'isDuplicate' : boolean,
@@ -24,15 +48,10 @@ export interface IngredientAnalysis {
   'ingredientCategories' : Array<string>,
 }
 export interface ProductAssessment {
-  'id' : bigint,
   'blob' : ExternalBlob,
   'assessmentValue' : bigint,
 }
-export interface ProductScan {
-  'id' : bigint,
-  'productName' : string,
-  'riskLevel' : RiskLevel,
-}
+export interface ProductScan { 'productName' : string, 'riskLevel' : RiskLevel }
 export interface RegionalSafetyData {
   'region' : string,
   'productCount' : bigint,
@@ -41,6 +60,22 @@ export type RiskLevel = { 'safe' : null } |
   { 'dangerous' : null } |
   { 'moderate' : null };
 export interface UserHealthProfile { 'age' : bigint, 'weight' : bigint }
+export interface UserProfile { 'name' : string }
+export type UserRole = { 'admin' : null } |
+  { 'user' : null } |
+  { 'guest' : null };
+export interface VeganComplianceScanResult {
+  'veganAlternatives' : Array<string>,
+  'animalDerivedIngredients' : Array<[string, string]>,
+  'veganCertificationDetected' : boolean,
+  'isVegan' : boolean,
+}
+export interface VegetarianScanResult {
+  'certificationDetected' : boolean,
+  'confidenceScore' : number,
+  'isVegetarian' : boolean,
+  'hiddenIngredients' : Array<string>,
+}
 export interface _CaffeineStorageCreateCertificateResult {
   'method' : string,
   'blob_hash' : string,
@@ -68,23 +103,59 @@ export interface _SERVICE {
     _CaffeineStorageRefillResult
   >,
   '_caffeineStorageUpdateGatewayPrincipals' : ActorMethod<[], undefined>,
+  '_initializeAccessControlWithSecret' : ActorMethod<[string], undefined>,
   'addFSSAILicense' : ActorMethod<
     [string, boolean, [] | [string], boolean, [] | [string]],
     undefined
   >,
   'addProductScan' : ActorMethod<[string, RiskLevel], undefined>,
+  'assignCallerUserRole' : ActorMethod<[Principal, UserRole], undefined>,
+  'decodeCertificationMarks' : ActorMethod<
+    [Array<CertificationMark>],
+    CertificationMarksDecodeResult
+  >,
+  'getAdulterantReport' : ActorMethod<[bigint], AdulterantReport>,
+  'getCallerUserProfile' : ActorMethod<[], [] | [UserProfile]>,
+  'getCallerUserRole' : ActorMethod<[], UserRole>,
+  /**
+   * / Retrieves the chat history of the caller.
+   */
+  'getChatHistory' : ActorMethod<[], Array<ChatMessage>>,
   'getFSSAILicense' : ActorMethod<[string], FSSAILicenseValidation>,
   'getIngredientAnalysis' : ActorMethod<[string], IngredientAnalysis>,
+  /**
+   * / Retrieves messages for the specified user.
+   */
+  'getMessagesForUserQuery' : ActorMethod<[Principal], Array<ChatMessage>>,
   'getProductAssessment' : ActorMethod<[bigint], ProductAssessment>,
   'getProductScan' : ActorMethod<[bigint], ProductScan>,
   'getRegionalSafetyData' : ActorMethod<[string], RegionalSafetyData>,
   'getUserHealthProfile' : ActorMethod<[Principal], UserHealthProfile>,
+  'getUserProfile' : ActorMethod<[Principal], [] | [UserProfile]>,
+  'isCallerAdmin' : ActorMethod<[], boolean>,
+  'performVeganComplianceScan' : ActorMethod<
+    [boolean, boolean, Array<[string, string]>, Array<string>],
+    VeganComplianceScanResult
+  >,
+  'performVegetarianScan' : ActorMethod<
+    [boolean, boolean, Array<string>, number],
+    VegetarianScanResult
+  >,
   'recordRegionalSafetyData' : ActorMethod<[string, bigint], undefined>,
+  'saveCallerUserProfile' : ActorMethod<[UserProfile], undefined>,
   'saveIngredientAnalysis' : ActorMethod<
     [string, Array<string>, Array<string>],
     undefined
   >,
   'saveUserHealthProfile' : ActorMethod<[bigint, bigint], undefined>,
+  /**
+   * / Appends a chat message to the user's persistent chat history.
+   */
+  'sendChatMessage' : ActorMethod<[string], string>,
+  'submitAdulterantReport' : ActorMethod<
+    [string, string, string, string, string],
+    undefined
+  >,
   'uploadProductAssessment' : ActorMethod<[ExternalBlob, bigint], undefined>,
 }
 export declare const idlService: IDL.ServiceClass;

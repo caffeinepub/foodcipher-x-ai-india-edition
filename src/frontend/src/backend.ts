@@ -89,17 +89,18 @@ export class ExternalBlob {
         return this;
     }
 }
-export interface ProductAssessment {
-    id: bigint;
-    blob: ExternalBlob;
-    assessmentValue: bigint;
+export interface _CaffeineStorageRefillResult {
+    success?: boolean;
+    topped_up_amount?: bigint;
+}
+export interface CertificationMark {
+    meaning: string;
+    markName: string;
+    complianceStandards: string;
+    issuingAuthority: string;
 }
 export interface _CaffeineStorageRefillInformation {
     proposed_top_up_amount?: bigint;
-}
-export interface RegionalSafetyData {
-    region: string;
-    productCount: bigint;
 }
 export interface IngredientAnalysis {
     healthRisks: Array<string>;
@@ -110,10 +111,47 @@ export interface _CaffeineStorageCreateCertificateResult {
     method: string;
     blob_hash: string;
 }
+export interface CertificationMarksDecodeResult {
+    detectedMarks: Array<CertificationMark>;
+}
+export interface ProductAssessment {
+    blob: ExternalBlob;
+    assessmentValue: bigint;
+}
+export interface AdulterantReport {
+    reporterLocation: string;
+    productName: string;
+    problemExplanation: string;
+    timestamp: bigint;
+    visualAppearance: string;
+    reporter: Principal;
+    adulterantDescription: string;
+}
+export interface VegetarianScanResult {
+    certificationDetected: boolean;
+    confidenceScore: number;
+    isVegetarian: boolean;
+    hiddenIngredients: Array<string>;
+}
+export interface RegionalSafetyData {
+    region: string;
+    productCount: bigint;
+}
+export interface VeganComplianceScanResult {
+    veganAlternatives: Array<string>;
+    animalDerivedIngredients: Array<[string, string]>;
+    veganCertificationDetected: boolean;
+    isVegan: boolean;
+}
 export interface ProductScan {
-    id: bigint;
     productName: string;
     riskLevel: RiskLevel;
+}
+export interface ChatMessage {
+    isAI: boolean;
+    sender: Principal;
+    message: string;
+    timestamp: bigint;
 }
 export interface FSSAILicenseValidation {
     isDuplicate: boolean;
@@ -126,14 +164,18 @@ export interface UserHealthProfile {
     age: bigint;
     weight: bigint;
 }
-export interface _CaffeineStorageRefillResult {
-    success?: boolean;
-    topped_up_amount?: bigint;
+export interface UserProfile {
+    name: string;
 }
 export enum RiskLevel {
     safe = "safe",
     dangerous = "dangerous",
     moderate = "moderate"
+}
+export enum UserRole {
+    admin = "admin",
+    user = "user",
+    guest = "guest"
 }
 export interface backendInterface {
     _caffeineStorageBlobIsLive(hash: Uint8Array): Promise<boolean>;
@@ -142,20 +184,44 @@ export interface backendInterface {
     _caffeineStorageCreateCertificate(blobHash: string): Promise<_CaffeineStorageCreateCertificateResult>;
     _caffeineStorageRefillCashier(refillInformation: _CaffeineStorageRefillInformation | null): Promise<_CaffeineStorageRefillResult>;
     _caffeineStorageUpdateGatewayPrincipals(): Promise<void>;
+    _initializeAccessControlWithSecret(userSecret: string): Promise<void>;
     addFSSAILicense(licenseNumber: string, isValid: boolean, expirationDate: string | null, isDuplicate: boolean, qrCode: string | null): Promise<void>;
     addProductScan(productName: string, riskLevel: RiskLevel): Promise<void>;
+    assignCallerUserRole(user: Principal, role: UserRole): Promise<void>;
+    decodeCertificationMarks(detectedMarks: Array<CertificationMark>): Promise<CertificationMarksDecodeResult>;
+    getAdulterantReport(reportId: bigint): Promise<AdulterantReport>;
+    getCallerUserProfile(): Promise<UserProfile | null>;
+    getCallerUserRole(): Promise<UserRole>;
+    /**
+     * / Retrieves the chat history of the caller.
+     */
+    getChatHistory(): Promise<Array<ChatMessage>>;
     getFSSAILicense(licenseNumber: string): Promise<FSSAILicenseValidation>;
     getIngredientAnalysis(harmfulIngredient: string): Promise<IngredientAnalysis>;
+    /**
+     * / Retrieves messages for the specified user.
+     */
+    getMessagesForUserQuery(requestedPrincipal: Principal): Promise<Array<ChatMessage>>;
     getProductAssessment(id: bigint): Promise<ProductAssessment>;
     getProductScan(id: bigint): Promise<ProductScan>;
     getRegionalSafetyData(region: string): Promise<RegionalSafetyData>;
     getUserHealthProfile(userId: Principal): Promise<UserHealthProfile>;
+    getUserProfile(user: Principal): Promise<UserProfile | null>;
+    isCallerAdmin(): Promise<boolean>;
+    performVeganComplianceScan(isVegan: boolean, veganCertificationDetected: boolean, animalDerivedIngredients: Array<[string, string]>, veganAlternatives: Array<string>): Promise<VeganComplianceScanResult>;
+    performVegetarianScan(isVegetarian: boolean, certificationDetected: boolean, hiddenIngredients: Array<string>, confidenceScore: number): Promise<VegetarianScanResult>;
     recordRegionalSafetyData(region: string, productCount: bigint): Promise<void>;
+    saveCallerUserProfile(profile: UserProfile): Promise<void>;
     saveIngredientAnalysis(harmfulIngredient: string, ingredientCategories: Array<string>, healthRisks: Array<string>): Promise<void>;
     saveUserHealthProfile(age: bigint, weight: bigint): Promise<void>;
+    /**
+     * / Appends a chat message to the user's persistent chat history.
+     */
+    sendChatMessage(message: string): Promise<string>;
+    submitAdulterantReport(productName: string, adulterantDescription: string, visualAppearance: string, problemExplanation: string, reporterLocation: string): Promise<void>;
     uploadProductAssessment(blob: ExternalBlob, assessmentValue: bigint): Promise<void>;
 }
-import type { ExternalBlob as _ExternalBlob, FSSAILicenseValidation as _FSSAILicenseValidation, ProductAssessment as _ProductAssessment, ProductScan as _ProductScan, RiskLevel as _RiskLevel, _CaffeineStorageRefillInformation as __CaffeineStorageRefillInformation, _CaffeineStorageRefillResult as __CaffeineStorageRefillResult } from "./declarations/backend.did.d.ts";
+import type { ExternalBlob as _ExternalBlob, FSSAILicenseValidation as _FSSAILicenseValidation, ProductAssessment as _ProductAssessment, ProductScan as _ProductScan, RiskLevel as _RiskLevel, UserProfile as _UserProfile, UserRole as _UserRole, _CaffeineStorageRefillInformation as __CaffeineStorageRefillInformation, _CaffeineStorageRefillResult as __CaffeineStorageRefillResult } from "./declarations/backend.did.d.ts";
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
     async _caffeineStorageBlobIsLive(arg0: Uint8Array): Promise<boolean> {
@@ -242,6 +308,20 @@ export class Backend implements backendInterface {
             return result;
         }
     }
+    async _initializeAccessControlWithSecret(arg0: string): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor._initializeAccessControlWithSecret(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor._initializeAccessControlWithSecret(arg0);
+            return result;
+        }
+    }
     async addFSSAILicense(arg0: string, arg1: boolean, arg2: string | null, arg3: boolean, arg4: string | null): Promise<void> {
         if (this.processError) {
             try {
@@ -270,18 +350,102 @@ export class Backend implements backendInterface {
             return result;
         }
     }
+    async assignCallerUserRole(arg0: Principal, arg1: UserRole): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.assignCallerUserRole(arg0, to_candid_UserRole_n11(this._uploadFile, this._downloadFile, arg1));
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.assignCallerUserRole(arg0, to_candid_UserRole_n11(this._uploadFile, this._downloadFile, arg1));
+            return result;
+        }
+    }
+    async decodeCertificationMarks(arg0: Array<CertificationMark>): Promise<CertificationMarksDecodeResult> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.decodeCertificationMarks(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.decodeCertificationMarks(arg0);
+            return result;
+        }
+    }
+    async getAdulterantReport(arg0: bigint): Promise<AdulterantReport> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getAdulterantReport(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getAdulterantReport(arg0);
+            return result;
+        }
+    }
+    async getCallerUserProfile(): Promise<UserProfile | null> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getCallerUserProfile();
+                return from_candid_opt_n13(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getCallerUserProfile();
+            return from_candid_opt_n13(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async getCallerUserRole(): Promise<UserRole> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getCallerUserRole();
+                return from_candid_UserRole_n14(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getCallerUserRole();
+            return from_candid_UserRole_n14(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async getChatHistory(): Promise<Array<ChatMessage>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getChatHistory();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getChatHistory();
+            return result;
+        }
+    }
     async getFSSAILicense(arg0: string): Promise<FSSAILicenseValidation> {
         if (this.processError) {
             try {
                 const result = await this.actor.getFSSAILicense(arg0);
-                return from_candid_FSSAILicenseValidation_n11(this._uploadFile, this._downloadFile, result);
+                return from_candid_FSSAILicenseValidation_n16(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.getFSSAILicense(arg0);
-            return from_candid_FSSAILicenseValidation_n11(this._uploadFile, this._downloadFile, result);
+            return from_candid_FSSAILicenseValidation_n16(this._uploadFile, this._downloadFile, result);
         }
     }
     async getIngredientAnalysis(arg0: string): Promise<IngredientAnalysis> {
@@ -298,32 +462,46 @@ export class Backend implements backendInterface {
             return result;
         }
     }
+    async getMessagesForUserQuery(arg0: Principal): Promise<Array<ChatMessage>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getMessagesForUserQuery(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getMessagesForUserQuery(arg0);
+            return result;
+        }
+    }
     async getProductAssessment(arg0: bigint): Promise<ProductAssessment> {
         if (this.processError) {
             try {
                 const result = await this.actor.getProductAssessment(arg0);
-                return from_candid_ProductAssessment_n14(this._uploadFile, this._downloadFile, result);
+                return from_candid_ProductAssessment_n19(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.getProductAssessment(arg0);
-            return from_candid_ProductAssessment_n14(this._uploadFile, this._downloadFile, result);
+            return from_candid_ProductAssessment_n19(this._uploadFile, this._downloadFile, result);
         }
     }
     async getProductScan(arg0: bigint): Promise<ProductScan> {
         if (this.processError) {
             try {
                 const result = await this.actor.getProductScan(arg0);
-                return from_candid_ProductScan_n17(this._uploadFile, this._downloadFile, result);
+                return from_candid_ProductScan_n22(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.getProductScan(arg0);
-            return from_candid_ProductScan_n17(this._uploadFile, this._downloadFile, result);
+            return from_candid_ProductScan_n22(this._uploadFile, this._downloadFile, result);
         }
     }
     async getRegionalSafetyData(arg0: string): Promise<RegionalSafetyData> {
@@ -354,6 +532,62 @@ export class Backend implements backendInterface {
             return result;
         }
     }
+    async getUserProfile(arg0: Principal): Promise<UserProfile | null> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getUserProfile(arg0);
+                return from_candid_opt_n13(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getUserProfile(arg0);
+            return from_candid_opt_n13(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async isCallerAdmin(): Promise<boolean> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.isCallerAdmin();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.isCallerAdmin();
+            return result;
+        }
+    }
+    async performVeganComplianceScan(arg0: boolean, arg1: boolean, arg2: Array<[string, string]>, arg3: Array<string>): Promise<VeganComplianceScanResult> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.performVeganComplianceScan(arg0, arg1, arg2, arg3);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.performVeganComplianceScan(arg0, arg1, arg2, arg3);
+            return result;
+        }
+    }
+    async performVegetarianScan(arg0: boolean, arg1: boolean, arg2: Array<string>, arg3: number): Promise<VegetarianScanResult> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.performVegetarianScan(arg0, arg1, arg2, arg3);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.performVegetarianScan(arg0, arg1, arg2, arg3);
+            return result;
+        }
+    }
     async recordRegionalSafetyData(arg0: string, arg1: bigint): Promise<void> {
         if (this.processError) {
             try {
@@ -365,6 +599,20 @@ export class Backend implements backendInterface {
             }
         } else {
             const result = await this.actor.recordRegionalSafetyData(arg0, arg1);
+            return result;
+        }
+    }
+    async saveCallerUserProfile(arg0: UserProfile): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.saveCallerUserProfile(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.saveCallerUserProfile(arg0);
             return result;
         }
     }
@@ -396,40 +644,74 @@ export class Backend implements backendInterface {
             return result;
         }
     }
-    async uploadProductAssessment(arg0: ExternalBlob, arg1: bigint): Promise<void> {
+    async sendChatMessage(arg0: string): Promise<string> {
         if (this.processError) {
             try {
-                const result = await this.actor.uploadProductAssessment(await to_candid_ExternalBlob_n21(this._uploadFile, this._downloadFile, arg0), arg1);
+                const result = await this.actor.sendChatMessage(arg0);
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.uploadProductAssessment(await to_candid_ExternalBlob_n21(this._uploadFile, this._downloadFile, arg0), arg1);
+            const result = await this.actor.sendChatMessage(arg0);
+            return result;
+        }
+    }
+    async submitAdulterantReport(arg0: string, arg1: string, arg2: string, arg3: string, arg4: string): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.submitAdulterantReport(arg0, arg1, arg2, arg3, arg4);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.submitAdulterantReport(arg0, arg1, arg2, arg3, arg4);
+            return result;
+        }
+    }
+    async uploadProductAssessment(arg0: ExternalBlob, arg1: bigint): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.uploadProductAssessment(await to_candid_ExternalBlob_n26(this._uploadFile, this._downloadFile, arg0), arg1);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.uploadProductAssessment(await to_candid_ExternalBlob_n26(this._uploadFile, this._downloadFile, arg0), arg1);
             return result;
         }
     }
 }
-async function from_candid_ExternalBlob_n16(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ExternalBlob): Promise<ExternalBlob> {
+async function from_candid_ExternalBlob_n21(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ExternalBlob): Promise<ExternalBlob> {
     return await _downloadFile(value);
 }
-function from_candid_FSSAILicenseValidation_n11(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _FSSAILicenseValidation): FSSAILicenseValidation {
-    return from_candid_record_n12(_uploadFile, _downloadFile, value);
+function from_candid_FSSAILicenseValidation_n16(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _FSSAILicenseValidation): FSSAILicenseValidation {
+    return from_candid_record_n17(_uploadFile, _downloadFile, value);
 }
-async function from_candid_ProductAssessment_n14(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ProductAssessment): Promise<ProductAssessment> {
-    return await from_candid_record_n15(_uploadFile, _downloadFile, value);
+async function from_candid_ProductAssessment_n19(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ProductAssessment): Promise<ProductAssessment> {
+    return await from_candid_record_n20(_uploadFile, _downloadFile, value);
 }
-function from_candid_ProductScan_n17(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ProductScan): ProductScan {
-    return from_candid_record_n18(_uploadFile, _downloadFile, value);
+function from_candid_ProductScan_n22(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ProductScan): ProductScan {
+    return from_candid_record_n23(_uploadFile, _downloadFile, value);
 }
-function from_candid_RiskLevel_n19(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _RiskLevel): RiskLevel {
-    return from_candid_variant_n20(_uploadFile, _downloadFile, value);
+function from_candid_RiskLevel_n24(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _RiskLevel): RiskLevel {
+    return from_candid_variant_n25(_uploadFile, _downloadFile, value);
+}
+function from_candid_UserRole_n14(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _UserRole): UserRole {
+    return from_candid_variant_n15(_uploadFile, _downloadFile, value);
 }
 function from_candid__CaffeineStorageRefillResult_n4(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: __CaffeineStorageRefillResult): _CaffeineStorageRefillResult {
     return from_candid_record_n5(_uploadFile, _downloadFile, value);
 }
-function from_candid_opt_n13(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [string]): string | null {
+function from_candid_opt_n13(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_UserProfile]): UserProfile | null {
+    return value.length === 0 ? null : value[0];
+}
+function from_candid_opt_n18(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [string]): string | null {
     return value.length === 0 ? null : value[0];
 }
 function from_candid_opt_n6(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [boolean]): boolean | null {
@@ -438,7 +720,7 @@ function from_candid_opt_n6(_uploadFile: (file: ExternalBlob) => Promise<Uint8Ar
 function from_candid_opt_n7(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [bigint]): bigint | null {
     return value.length === 0 ? null : value[0];
 }
-function from_candid_record_n12(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_record_n17(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     isDuplicate: boolean;
     expirationDate: [] | [string];
     licenseNumber: string;
@@ -453,40 +735,34 @@ function from_candid_record_n12(_uploadFile: (file: ExternalBlob) => Promise<Uin
 } {
     return {
         isDuplicate: value.isDuplicate,
-        expirationDate: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.expirationDate)),
+        expirationDate: record_opt_to_undefined(from_candid_opt_n18(_uploadFile, _downloadFile, value.expirationDate)),
         licenseNumber: value.licenseNumber,
         isValid: value.isValid,
-        qrCode: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.qrCode))
+        qrCode: record_opt_to_undefined(from_candid_opt_n18(_uploadFile, _downloadFile, value.qrCode))
     };
 }
-async function from_candid_record_n15(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    id: bigint;
+async function from_candid_record_n20(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     blob: _ExternalBlob;
     assessmentValue: bigint;
 }): Promise<{
-    id: bigint;
     blob: ExternalBlob;
     assessmentValue: bigint;
 }> {
     return {
-        id: value.id,
-        blob: await from_candid_ExternalBlob_n16(_uploadFile, _downloadFile, value.blob),
+        blob: await from_candid_ExternalBlob_n21(_uploadFile, _downloadFile, value.blob),
         assessmentValue: value.assessmentValue
     };
 }
-function from_candid_record_n18(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    id: bigint;
+function from_candid_record_n23(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     productName: string;
     riskLevel: _RiskLevel;
 }): {
-    id: bigint;
     productName: string;
     riskLevel: RiskLevel;
 } {
     return {
-        id: value.id,
         productName: value.productName,
-        riskLevel: from_candid_RiskLevel_n19(_uploadFile, _downloadFile, value.riskLevel)
+        riskLevel: from_candid_RiskLevel_n24(_uploadFile, _downloadFile, value.riskLevel)
     };
 }
 function from_candid_record_n5(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
@@ -501,7 +777,16 @@ function from_candid_record_n5(_uploadFile: (file: ExternalBlob) => Promise<Uint
         topped_up_amount: record_opt_to_undefined(from_candid_opt_n7(_uploadFile, _downloadFile, value.topped_up_amount))
     };
 }
-function from_candid_variant_n20(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_variant_n15(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    admin: null;
+} | {
+    user: null;
+} | {
+    guest: null;
+}): UserRole {
+    return "admin" in value ? UserRole.admin : "user" in value ? UserRole.user : "guest" in value ? UserRole.guest : value;
+}
+function from_candid_variant_n25(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     safe: null;
 } | {
     dangerous: null;
@@ -510,11 +795,14 @@ function from_candid_variant_n20(_uploadFile: (file: ExternalBlob) => Promise<Ui
 }): RiskLevel {
     return "safe" in value ? RiskLevel.safe : "dangerous" in value ? RiskLevel.dangerous : "moderate" in value ? RiskLevel.moderate : value;
 }
-async function to_candid_ExternalBlob_n21(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ExternalBlob): Promise<_ExternalBlob> {
+async function to_candid_ExternalBlob_n26(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ExternalBlob): Promise<_ExternalBlob> {
     return await _uploadFile(value);
 }
 function to_candid_RiskLevel_n9(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: RiskLevel): _RiskLevel {
     return to_candid_variant_n10(_uploadFile, _downloadFile, value);
+}
+function to_candid_UserRole_n11(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: UserRole): _UserRole {
+    return to_candid_variant_n12(_uploadFile, _downloadFile, value);
 }
 function to_candid__CaffeineStorageRefillInformation_n2(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _CaffeineStorageRefillInformation): __CaffeineStorageRefillInformation {
     return to_candid_record_n3(_uploadFile, _downloadFile, value);
@@ -547,6 +835,21 @@ function to_candid_variant_n10(_uploadFile: (file: ExternalBlob) => Promise<Uint
         dangerous: null
     } : value == RiskLevel.moderate ? {
         moderate: null
+    } : value;
+}
+function to_candid_variant_n12(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: UserRole): {
+    admin: null;
+} | {
+    user: null;
+} | {
+    guest: null;
+} {
+    return value == UserRole.admin ? {
+        admin: null
+    } : value == UserRole.user ? {
+        user: null
+    } : value == UserRole.guest ? {
+        guest: null
     } : value;
 }
 export interface CreateActorOptions {
